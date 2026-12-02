@@ -85,6 +85,7 @@
     .btn-primary { background: #111827; color: #fff; }
     .btn-accent { background: #1f5c52; color: #fff; }
     .btn-pdf { background: #1d3557; color: #fff; }
+    .btn-danger { background: #b91c1c; color: #fff; }
     .btn-secondary { background: #e5e7eb; color: #111827; }
     .btn-outline { background: #fff; color: #111827; border: 1px solid #d1d5db; }
 
@@ -238,11 +239,13 @@
         <h1>Patitas Seguras Salta · Panel de QR y Lotes</h1>
         <p class="muted" id="txtUser" style="margin:0;"></p>
       </div>
-      <div style="display:flex; gap:8px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btnBorrarTodos" class="btn-danger" type="button">Borrar todos los QR</button>
         <button id="btnRefrescar" class="btn-outline" type="button">Actualizar lista</button>
         <button id="btnSalir" class="btn-secondary" type="button">Cerrar sesión</button>
       </div>
     </div>
+    <div id="msgBorrarTodos" class="msg" style="margin-top:-8px; margin-bottom:12px;"></div>
 
     <div class="stats-row">
       <div class="stat-card">
@@ -379,7 +382,7 @@
       getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, serverTimestamp
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -404,12 +407,14 @@
     const vistaApp = document.getElementById("vistaApp");
     const btnGoogle = document.getElementById("btnGoogle");
     const btnSalir = document.getElementById("btnSalir");
+    const btnBorrarTodos = document.getElementById("btnBorrarTodos");
     const btnRefrescar = document.getElementById("btnRefrescar");
     const btnCrear = document.getElementById("btnCrear");
     const btnAsignar = document.getElementById("btnAsignar");
     const btnBajarLote = document.getElementById("btnBajarLote");
     const btnExportarPdf = document.getElementById("btnExportarPdf");
     const msgLogin = document.getElementById("msgLogin");
+    const msgBorrarTodos = document.getElementById("msgBorrarTodos");
     const msgGen = document.getElementById("msgGen");
     const msgAsig = document.getElementById("msgAsig");
     const msgBajar = document.getElementById("msgBajar");
@@ -719,6 +724,60 @@
 
     btnSalir.addEventListener("click", async () => {
       await signOut(auth);
+    });
+
+    btnBorrarTodos.addEventListener("click", async () => {
+      setMsg(msgBorrarTodos, "");
+      const snap = await getDocs(collection(db, "chapitasInventario"));
+      const totalDocs = snap.size;
+
+      if (totalDocs === 0) {
+        itemsCache = [];
+        existingIdsCache.clear();
+        actualizarStatsYCanales([]);
+        renderLista();
+        setMsg(msgBorrarTodos, "No hay QR ni chapitas guardadas en chapitasInventario.", "ok");
+        return;
+      }
+
+      const ok1 = confirm(
+        `Vas a borrar TODOS los ${totalDocs} QR / chapitas de "chapitasInventario". Esta acción no se puede deshacer. ¿Continuar?`
+      );
+      if (!ok1) return;
+
+      const ok2 = confirm(
+        `Última confirmación: se eliminarán permanentemente los ${totalDocs} registros del inventario. ¿Borrar todo ahora?`
+      );
+      if (!ok2) return;
+
+      btnBorrarTodos.disabled = true;
+      btnRefrescar.disabled = true;
+      btnCrear.disabled = true;
+      setMsg(msgBorrarTodos, `Borrando 0 de ${totalDocs} QR...`);
+
+      try {
+        let borrados = 0;
+        for (const docSnap of snap.docs) {
+          await deleteDoc(doc(db, "chapitasInventario", docSnap.id));
+          borrados++;
+          if (borrados % 10 === 0 || borrados === totalDocs) {
+            setMsg(msgBorrarTodos, `Borrando ${borrados} de ${totalDocs} QR...`);
+          }
+        }
+
+        itemsCache = [];
+        existingIdsCache.clear();
+        actualizarStatsYCanales([]);
+        renderLista();
+        setMsg(msgBorrarTodos, `Listo: se borraron todos los ${borrados} QR de chapitasInventario.`, "ok");
+      } catch (e) {
+        console.error(e);
+        setMsg(msgBorrarTodos, `Error al borrar todo: ${e.message || e}`, "err");
+      } finally {
+        btnBorrarTodos.disabled = false;
+        btnRefrescar.disabled = false;
+        btnCrear.disabled = false;
+      }
     });
 
     btnRefrescar.addEventListener("click", async () => {
