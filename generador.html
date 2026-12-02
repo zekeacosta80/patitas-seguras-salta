@@ -320,7 +320,7 @@
     </div>
 
     <div class="panel">
-      <h2>3. Descargar lote de QR numerados (PNG con numeración abajo)</h2>
+      <h2>3. Descargar lote de QR numerados (PNG con #001 diminuto abajo)</h2>
       <div class="grid-controls">
         <div>
           <label for="bajarDesde">Desde QR #</label>
@@ -469,9 +469,10 @@
       throw new Error("No se pudo generar un ID único.");
     }
 
-    function crearCanvasNumerado(sourceCanvas, numeroStr, codigoStr) {
+    // Solo el QR arriba y el #001 diminuto abajo (sin código ni URL)
+    function crearCanvasNumerado(sourceCanvas, numeroStr) {
       const qrSize = 300;
-      const footerHeight = 46;
+      const footerHeight = 14;
       const out = document.createElement("canvas");
       out.width = qrSize;
       out.height = qrSize + footerHeight;
@@ -482,10 +483,10 @@
       ctx.drawImage(sourceCanvas, 0, 0, qrSize, qrSize);
 
       ctx.fillStyle = "#111827";
-      ctx.font = "bold 17px system-ui, -apple-system, sans-serif";
+      ctx.font = "600 8px system-ui, -apple-system, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(`QR #${numeroStr} · ${codigoStr}`, qrSize / 2, qrSize + footerHeight / 2);
+      ctx.fillText(`#${numeroStr}`, qrSize / 2, qrSize + footerHeight / 2);
       return out;
     }
 
@@ -507,16 +508,16 @@
       return null;
     }
 
-    function descargarPngDesdeContenedor(qrContainerId, numeroStr, codigoStr) {
+    function descargarPngDesdeContenedor(qrContainerId, numeroStr) {
       const wrap = document.getElementById(qrContainerId);
       if (!wrap) return;
       const canvas = wrap.querySelector("canvas");
       const img = wrap.querySelector("img");
 
       const finish = (srcCanvas) => {
-        const composed = crearCanvasNumerado(srcCanvas, numeroStr, codigoStr);
+        const composed = crearCanvasNumerado(srcCanvas, numeroStr);
         const a = document.createElement("a");
-        a.download = `qr-${numeroStr}-${codigoStr}.png`;
+        a.download = `qr-${numeroStr}.png`;
         a.href = composed.toDataURL("image/png");
         a.click();
       };
@@ -674,7 +675,7 @@
         btnPng.className = "btn-primary";
         btnPng.type = "button";
         btnPng.textContent = "Bajar QR #";
-        btnPng.onclick = () => descargarPngDesdeContenedor(qrId, numStr, id);
+        btnPng.onclick = () => descargarPngDesdeContenedor(qrId, numStr);
 
         const btnNfc = document.createElement("button");
         btnNfc.className = "btn-secondary";
@@ -890,10 +891,10 @@
         return;
       }
 
-      setMsg(msgBajar, `Descargando ${targets.length} imágenes PNG numeradas...`);
+      setMsg(msgBajar, `Descargando ${targets.length} imágenes PNG...`);
       for (let i = 0; i < targets.length; i++) {
         const item = targets[i];
-        descargarPngDesdeContenedor(`qr-${item.id}`, padNum(item.numeroInterno), item.id);
+        descargarPngDesdeContenedor(`qr-${item.id}`, padNum(item.numeroInterno));
         await new Promise((r) => setTimeout(r, 140));
       }
       setMsg(msgBajar, `Descarga iniciada para ${targets.length} chapitas.`, "ok");
