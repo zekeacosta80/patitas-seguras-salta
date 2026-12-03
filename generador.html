@@ -298,7 +298,7 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       background: #fef3c7;
       border: 2px solid #d97706;
       padding: 12px;
@@ -307,9 +307,25 @@
 
     .filters-bar input, .filters-bar select {
       width: auto;
-      min-width: 180px;
-      flex: 1 1 180px;
+      min-width: 170px;
+      flex: 1 1 170px;
       border-color: #b45309;
+    }
+
+    .range-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #78350f;
     }
 
     .grid {
@@ -589,7 +605,7 @@
         </div>
         <div>
           <label for="canalInicial">Destino / Canal inicial (opcional)</label>
-          <input id="canalInicial" type="text" placeholder="Ej: Dejá vacío para asignar luego" />
+          <input id="canalInicial" type="text" placeholder="Ej: Particular o dejá vacío" />
         </div>
         <div>
           <button id="btnCrear" class="btn-gen" type="button" style="width:100%;">Generar tanda</button>
@@ -600,7 +616,7 @@
 
     <!-- Sector 2: Asignar o quitar rango -->
     <div class="panel panel-asig">
-      <h2>2. Asignar o quitar veterinaria, pet shop o venta por rango</h2>
+      <h2>2. Asignar o quitar veterinaria, pet shop, Particular o venta por rango</h2>
       <div class="grid-controls">
         <div>
           <label for="rangoDesde">Desde QR #</label>
@@ -611,12 +627,13 @@
           <input id="rangoHasta" type="number" min="1" placeholder="Ej: 25" />
         </div>
         <div>
-          <label for="rangoDestino">Veterinaria / Pet shop / Venta</label>
-          <input id="rangoDestino" type="text" placeholder="Ej: Vet. San Bernardo" />
+          <label for="rangoDestino">Veterinaria / Pet shop / Particular</label>
+          <input id="rangoDestino" type="text" placeholder="Ej: Particular o Vet. San Bernardo" />
         </div>
         <div>
           <label for="rangoTipo">Modalidad</label>
           <select id="rangoTipo">
+            <option value="Venta particular">Venta particular</option>
             <option value="Venta mayorista">Venta mayorista</option>
             <option value="Consignación">Consignación</option>
             <option value="Venta directa">Venta directa</option>
@@ -675,11 +692,11 @@
 
     <!-- Sector 5: Seguimiento por canal -->
     <div class="panel panel-canal">
-      <h2>5. Seguimiento por veterinaria, pet shop o venta</h2>
+      <h2>5. Seguimiento por veterinaria, pet shop o Particular</h2>
       <div id="channelsSummary" class="channels-grid"></div>
     </div>
 
-    <!-- Filtros -->
+    <!-- Filtros y agrupación por rango -->
     <div class="filters-bar">
       <select id="filtroEstado">
         <option value="todas">Todos los estados</option>
@@ -690,8 +707,20 @@
       <select id="filtroCanal">
         <option value="">Todos los destinos / canales</option>
       </select>
+      <select id="tamanoGrupo">
+        <option value="20" selected>Agrupar de a 20 QR</option>
+        <option value="10">Agrupar de a 10 QR</option>
+        <option value="50">Agrupar de a 50 QR</option>
+        <option value="100">Agrupar de a 100 QR</option>
+        <option value="0">Ver todos sin agrupar</option>
+      </select>
+      <select id="bloqueRango">
+        <option value="0">Rango actual</option>
+      </select>
       <input id="buscarTexto" type="text" placeholder="Buscar por # número, ID, mascota o destino..." />
     </div>
+
+    <div id="infoRango" class="range-bar hidden"></div>
 
     <div id="lista" class="grid"></div>
   </div>
@@ -732,6 +761,7 @@
     const ADMIN_EMAIL = "zekeacosta80@gmail.com";
     const BASE_URL = "https://patitasseguras.com.ar/?id=";
     const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const DESTINO_FIJO = "Particular";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -767,10 +797,13 @@
     const channelsSummary = document.getElementById("channelsSummary");
     const filtroEstado = document.getElementById("filtroEstado");
     const filtroCanal = document.getElementById("filtroCanal");
+    const tamanoGrupo = document.getElementById("tamanoGrupo");
+    const bloqueRango = document.getElementById("bloqueRango");
+    const infoRango = document.getElementById("infoRango");
     const buscarTexto = document.getElementById("buscarTexto");
 
     let itemsCache = [];
-    let destinosCreadosCache = [];
+    let destinosCreadosCache = [DESTINO_FIJO];
     const existingIdsCache = new Set();
     const registroCambios = [];
 
@@ -990,7 +1023,7 @@
       try {
         await updateDoc(doc(db, "chapitasInventario", item.id), {
           canalDestino: destinoLimpio,
-          tipoEntrega: item.tipoEntrega || "Asignación individual",
+          tipoEntrega: destinoLimpio === DESTINO_FIJO ? "Venta particular" : (item.tipoEntrega || "Asignación individual"),
           fechaAsignacion: serverTimestamp()
         });
 
@@ -1051,6 +1084,60 @@
       }
     }
 
+    function getFilteredItems() {
+      const estadoVal = filtroEstado.value;
+      const canalVal = filtroCanal.value;
+      const q = (buscarTexto.value || "").trim().toLowerCase();
+
+      return itemsCache.filter((item) => {
+        const num = Number(item.numeroInterno || 0);
+        const id = String(item.id || "").toLowerCase();
+        const dest = String(item.canalDestino || "").trim();
+        const mascota = String(item.nombreMascota || "").toLowerCase();
+        const act = isActivada(item);
+
+        if (estadoVal === "disponible" && act) return false;
+        if (estadoVal === "activada" && !act) return false;
+        if (estadoVal === "sin-asignar" && dest !== "") return false;
+        if (canalVal && dest !== canalVal) return false;
+
+        if (q) {
+          const matchNum = String(num).includes(q) || padNum(num).includes(q);
+          const matchId = id.includes(q);
+          const matchDest = dest.toLowerCase().includes(q);
+          const matchMascota = mascota.includes(q);
+          if (!matchNum && !matchId && !matchDest && !matchMascota) return false;
+        }
+        return true;
+      });
+    }
+
+    function syncRangeSelector(filtrados) {
+      const size = Number(tamanoGrupo.value || 0);
+      if (!size || !filtrados.length) {
+        bloqueRango.classList.add("hidden");
+        bloqueRango.innerHTML = `<option value="0">Rango actual</option>`;
+        return;
+      }
+
+      bloqueRango.classList.remove("hidden");
+      const totalGroups = Math.ceil(filtrados.length / size);
+      const prevIdx = Math.min(Number(bloqueRango.value || 0), totalGroups - 1);
+
+      bloqueRango.innerHTML = "";
+      for (let g = 0; g < totalGroups; g++) {
+        const chunk = filtrados.slice(g * size, g * size + size);
+        const firstNum = padNum(chunk[0].numeroInterno);
+        const lastNum = padNum(chunk[chunk.length - 1].numeroInterno);
+        const opt = document.createElement("option");
+        opt.value = String(g);
+        opt.textContent = `Rango #${firstNum} – #${lastNum} (${chunk.length})`;
+        bloqueRango.appendChild(opt);
+      }
+
+      bloqueRango.value = String(Math.max(0, prevIdx));
+    }
+
     function actualizarStatsYCanales(items) {
       const total = items.length;
       const act = items.filter((x) => isActivada(x)).length;
@@ -1063,7 +1150,7 @@
       document.getElementById("statAsignadas").textContent = asignadas;
 
       const map = new Map();
-      const canalesSet = new Set();
+      const canalesSet = new Set([DESTINO_FIJO]);
 
       for (const item of items) {
         const destino = (item.canalDestino || "Sin asignar").trim();
@@ -1080,7 +1167,11 @@
         if (item.tipoEntrega) entry.tipo = item.tipoEntrega;
       }
 
-      const sortedCanales = [...canalesSet].sort((a, b) => a.localeCompare(b));
+      const sortedCanales = [...canalesSet].sort((a, b) => {
+        if (a === DESTINO_FIJO) return -1;
+        if (b === DESTINO_FIJO) return 1;
+        return a.localeCompare(b);
+      });
       destinosCreadosCache = sortedCanales;
 
       const prevCanal = filtroCanal.value;
@@ -1111,40 +1202,55 @@
     }
 
     function renderLista() {
-      const estadoVal = filtroEstado.value;
-      const canalVal = filtroCanal.value;
-      const q = (buscarTexto.value || "").trim().toLowerCase();
-
-      const filtrados = itemsCache.filter((item) => {
-        const num = Number(item.numeroInterno || 0);
-        const id = String(item.id || "").toLowerCase();
-        const dest = String(item.canalDestino || "").trim();
-        const mascota = String(item.nombreMascota || "").toLowerCase();
-        const act = isActivada(item);
-
-        if (estadoVal === "disponible" && act) return false;
-        if (estadoVal === "activada" && !act) return false;
-        if (estadoVal === "sin-asignar" && dest !== "") return false;
-        if (canalVal && dest !== canalVal) return false;
-
-        if (q) {
-          const matchNum = String(num).includes(q) || padNum(num).includes(q);
-          const matchId = id.includes(q);
-          const matchDest = dest.toLowerCase().includes(q);
-          const matchMascota = mascota.includes(q);
-          if (!matchNum && !matchId && !matchDest && !matchMascota) return false;
-        }
-        return true;
-      });
+      const filtrados = getFilteredItems();
+      syncRangeSelector(filtrados);
 
       lista.innerHTML = "";
 
       if (!filtrados.length) {
+        infoRango.classList.add("hidden");
         lista.innerHTML = `<p class="muted">No hay chapitas que coincidan con el filtro.</p>`;
         return;
       }
 
-      for (const item of filtrados) {
+      const size = Number(tamanoGrupo.value || 0);
+      let visibles = filtrados;
+
+      if (size > 0) {
+        const totalGroups = Math.ceil(filtrados.length / size);
+        const groupIdx = Math.min(Number(bloqueRango.value || 0), totalGroups - 1);
+        const startIdx = groupIdx * size;
+        visibles = filtrados.slice(startIdx, startIdx + size);
+
+        infoRango.classList.remove("hidden");
+        infoRango.innerHTML = `
+          <span>Mostrando <strong>${visibles.length}</strong> QR de <strong>${filtrados.length}</strong> filtrados (Bloque ${groupIdx + 1} de ${totalGroups})</span>
+          <span style="display:flex; gap:6px;">
+            <button id="btnRangoPrev" class="btn-unassign" type="button" style="padding:5px 10px; font-size:0.78rem;" ${groupIdx <= 0 ? "disabled" : ""}>← Anterior</button>
+            <button id="btnRangoNext" class="btn-asig" type="button" style="padding:5px 10px; font-size:0.78rem;" ${groupIdx >= totalGroups - 1 ? "disabled" : ""}>Siguiente →</button>
+          </span>
+        `;
+
+        const btnPrev = document.getElementById("btnRangoPrev");
+        const btnNext = document.getElementById("btnRangoNext");
+        if (btnPrev) {
+          btnPrev.onclick = () => {
+            bloqueRango.value = String(Math.max(0, groupIdx - 1));
+            renderLista();
+          };
+        }
+        if (btnNext) {
+          btnNext.onclick = () => {
+            bloqueRango.value = String(Math.min(totalGroups - 1, groupIdx + 1));
+            renderLista();
+          };
+        }
+      } else {
+        infoRango.classList.remove("hidden");
+        infoRango.innerHTML = `<span>Mostrando todos los <strong>${filtrados.length}</strong> QR filtrados sin agrupar</span>`;
+      }
+
+      for (const item of visibles) {
         const id = item.id;
         const num = Number(item.numeroInterno || 0);
         const numStr = padNum(num);
@@ -1217,21 +1323,26 @@
           assignBox.className = "card-assign-box";
 
           const selDest = document.createElement("select");
-          selDest.innerHTML = `<option value="__NEW__">+ Crear nuevo destino...</option>`;
           destinosCreadosCache.forEach((d) => {
             const opt = document.createElement("option");
             opt.value = d;
             opt.textContent = d;
             selDest.appendChild(opt);
           });
+          const optNew = document.createElement("option");
+          optNew.value = "__NEW__";
+          optNew.textContent = "+ Crear nuevo destino...";
+          selDest.appendChild(optNew);
 
           const inpNewDest = document.createElement("input");
           inpNewDest.type = "text";
           inpNewDest.placeholder = "Nombre del nuevo destino";
+          inpNewDest.classList.add("hidden");
 
           selDest.onchange = () => {
             if (selDest.value === "__NEW__") {
               inpNewDest.classList.remove("hidden");
+              inpNewDest.value = "";
               inpNewDest.focus();
             } else {
               inpNewDest.classList.add("hidden");
@@ -1391,7 +1502,7 @@
             status: "disponible",
             activada: false,
             canalDestino: canalInicial,
-            tipoEntrega: canalInicial ? "Stock inicial" : "",
+            tipoEntrega: canalInicial === DESTINO_FIJO ? "Venta particular" : (canalInicial ? "Stock inicial" : ""),
             notaEntrega: "",
             fechaCreacion: serverTimestamp()
           });
@@ -1428,7 +1539,7 @@
         return;
       }
       if (!destino) {
-        setMsg(msgAsig, "Ingresá el nombre de la veterinaria, pet shop o venta.", "err");
+        setMsg(msgAsig, "Ingresá el nombre de la veterinaria, pet shop, Particular o venta.", "err");
         return;
       }
 
@@ -1582,7 +1693,7 @@
       if (faltantes.length) {
         setMsg(
           msgPdf,
-          "Algunos QR del rango no están visibles en la grilla actual (por filtros o búsqueda). Poné 'Todos los estados', 'Todos los destinos' y limpiá el buscador para exportar el rango completo.",
+          "Algunos QR del rango no están visibles en la grilla actual (por filtros, búsqueda o agrupación). Poné 'Ver todos sin agrupar', 'Todos los estados', 'Todos los destinos' y limpiá el buscador para exportar el rango completo.",
           "err"
         );
         return;
@@ -1671,9 +1782,23 @@
       }
     });
 
-    filtroEstado.addEventListener("change", renderLista);
-    filtroCanal.addEventListener("change", renderLista);
-    buscarTexto.addEventListener("input", renderLista);
+    filtroEstado.addEventListener("change", () => {
+      bloqueRango.value = "0";
+      renderLista();
+    });
+    filtroCanal.addEventListener("change", () => {
+      bloqueRango.value = "0";
+      renderLista();
+    });
+    tamanoGrupo.addEventListener("change", () => {
+      bloqueRango.value = "0";
+      renderLista();
+    });
+    bloqueRango.addEventListener("change", renderLista);
+    buscarTexto.addEventListener("input", () => {
+      bloqueRango.value = "0";
+      renderLista();
+    });
 
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
