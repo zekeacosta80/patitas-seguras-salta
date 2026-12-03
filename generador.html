@@ -168,7 +168,7 @@
 
     .grid-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
       align-items: end;
     }
@@ -218,6 +218,7 @@
     .btn-gen { background: var(--c-gen); color: #fff; }
     .btn-asig { background: var(--c-asig); color: #fff; }
     .btn-unassign { background: #ffffff; color: #065f46; border: 2px solid var(--c-asig); }
+    .btn-del-range { background: #fee2e2; color: #991b1b; border: 2px solid #dc2626; }
     .btn-png { background: var(--c-png); color: #fff; }
     .btn-pdf { background: var(--c-pdf); color: #fff; }
     .btn-danger { background: var(--c-danger); color: #fff; }
@@ -278,7 +279,7 @@
 
     .channels-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 10px;
     }
 
@@ -288,6 +289,10 @@
       border-radius: 12px;
       padding: 12px;
       background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .channel-name { font-weight: 800; font-size: 0.96rem; margin-bottom: 4px; color: #0c4a6e; }
@@ -614,9 +619,9 @@
       <div id="msgGen" class="msg"></div>
     </div>
 
-    <!-- Sector 2: Asignar o quitar rango -->
+    <!-- Sector 2: Asignar, quitar o eliminar rango -->
     <div class="panel panel-asig">
-      <h2>2. Asignar o quitar veterinaria, pet shop, Particular o venta por rango</h2>
+      <h2>2. Asignar, quitar o eliminar veterinaria, pet shop, Particular o rango</h2>
       <div class="grid-controls">
         <div>
           <label for="rangoDesde">Desde QR #</label>
@@ -627,8 +632,16 @@
           <input id="rangoHasta" type="number" min="1" placeholder="Ej: 25" />
         </div>
         <div>
-          <label for="rangoDestino">Veterinaria / Pet shop / Particular</label>
-          <input id="rangoDestino" type="text" placeholder="Ej: Particular o Vet. San Bernardo" />
+          <label for="rangoDestinoSelect">Rango / Destino creado o nuevo</label>
+          <select id="rangoDestinoSelect">
+            <option value="__MANUAL__">Escribir rango / destino...</option>
+          </select>
+          <input
+            id="rangoDestino"
+            type="text"
+            placeholder="Ej: Particular o Vet. San Bernardo"
+            style="margin-top:6px;"
+          />
         </div>
         <div>
           <label for="rangoTipo">Modalidad</label>
@@ -646,7 +659,8 @@
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button id="btnAsignar" class="btn-asig" type="button" style="flex:1 1 100%;">Asignar rango</button>
-          <button id="btnDesasignar" class="btn-unassign" type="button" style="flex:1 1 100%;">Quitar rango</button>
+          <button id="btnDesasignar" class="btn-unassign" type="button" style="flex:1 1 48%;">Quitar rango</button>
+          <button id="btnEliminarRango" class="btn-del-range" type="button" style="flex:1 1 48%;">Eliminar rango</button>
         </div>
       </div>
       <div id="msgAsig" class="msg"></div>
@@ -692,7 +706,7 @@
 
     <!-- Sector 5: Seguimiento por canal -->
     <div class="panel panel-canal">
-      <h2>5. Seguimiento por veterinaria, pet shop o Particular</h2>
+      <h2>5. Seguimiento y gestión de rangos / destinos</h2>
       <div id="channelsSummary" class="channels-grid"></div>
     </div>
 
@@ -784,6 +798,9 @@
     const btnCrear = document.getElementById("btnCrear");
     const btnAsignar = document.getElementById("btnAsignar");
     const btnDesasignar = document.getElementById("btnDesasignar");
+    const btnEliminarRango = document.getElementById("btnEliminarRango");
+    const rangoDestinoSelect = document.getElementById("rangoDestinoSelect");
+    const rangoDestinoInput = document.getElementById("rangoDestino");
     const btnBajarLote = document.getElementById("btnBajarLote");
     const btnExportarPdf = document.getElementById("btnExportarPdf");
     const msgLogin = document.getElementById("msgLogin");
@@ -806,6 +823,17 @@
     let destinosCreadosCache = [DESTINO_FIJO];
     const existingIdsCache = new Set();
     const registroCambios = [];
+
+    function sincronizarSelectorRango() {
+      if (rangoDestinoSelect.value === "__MANUAL__") {
+        rangoDestinoInput.classList.remove("hidden");
+      } else {
+        rangoDestinoInput.classList.add("hidden");
+        rangoDestinoInput.value = rangoDestinoSelect.value;
+      }
+    }
+
+    rangoDestinoSelect.addEventListener("change", sincronizarSelectorRango);
 
     function registrarCambio(accion, detalle) {
       const ahora = new Date().toLocaleTimeString("es-AR", {
@@ -1084,6 +1112,78 @@
       }
     }
 
+    async function eliminarRangoPorNombre(nombreRango, btnEl) {
+      const limpio = (nombreRango || "").trim();
+      if (!limpio) {
+        setMsg(msgAsig, "Elegí o escribí el nombre del rango / destino que querés eliminar.", "err");
+        return;
+      }
+
+      const coinciden = itemsCache.filter((x) => (x.canalDestino || "").trim() === limpio);
+      if (!coinciden.length) {
+        setMsg(msgAsig, `No hay chapitas asignadas al rango "${limpio}".`, "err");
+        return;
+      }
+
+      const borrarDocs = confirm(
+        `Rango "${limpio}" (${coinciden.length} chapitas).\n\n` +
+        `• ACEPTAR: Borra las ${coinciden.length} chapitas de este rango del inventario.\n` +
+        `• CANCELAR: Te pregunto si solo querés quitarles el rango y dejarlas libres.`
+      );
+
+      if (!borrarDocs) {
+        const soloQuitar = confirm(
+          `¿Solo quitar el rango "${limpio}" de las ${coinciden.length} chapitas para que vuelvan a quedar sin destino?`
+        );
+        if (!soloQuitar) return;
+
+        if (btnEl) btnEl.disabled = true;
+        try {
+          for (const item of coinciden) {
+            await updateDoc(doc(db, "chapitasInventario", item.id), {
+              canalDestino: "",
+              tipoEntrega: "",
+              notaEntrega: "",
+              actualizadaEn: serverTimestamp()
+            });
+          }
+          if (filtroCanal.value === limpio) filtroCanal.value = "";
+          if (rangoDestinoSelect.value === limpio) rangoDestinoSelect.value = "__MANUAL__";
+          registrarCambio("Rango quitado", `Se quitó el rango "${limpio}" de ${coinciden.length} chapitas.`);
+          setMsg(msgAsig, `Listo: se quitó el rango "${limpio}" de ${coinciden.length} chapitas.`, "ok");
+          await cargarInventario();
+        } catch (e) {
+          console.error(e);
+          setMsg(msgAsig, `Error al quitar rango: ${e.message || e}`, "err");
+        } finally {
+          if (btnEl) btnEl.disabled = false;
+        }
+        return;
+      }
+
+      const okFinal = confirm(
+        `Confirmación final: se eliminarán permanentemente ${coinciden.length} chapitas del rango "${limpio}". ¿Continuar?`
+      );
+      if (!okFinal) return;
+
+      if (btnEl) btnEl.disabled = true;
+      try {
+        for (const item of coinciden) {
+          await deleteDoc(doc(db, "chapitasInventario", item.id));
+        }
+        if (filtroCanal.value === limpio) filtroCanal.value = "";
+        if (rangoDestinoSelect.value === limpio) rangoDestinoSelect.value = "__MANUAL__";
+        registrarCambio("Rango eliminado", `Se eliminaron ${coinciden.length} chapitas del rango "${limpio}".`);
+        setMsg(msgAsig, `Listo: se eliminaron ${coinciden.length} chapitas del rango "${limpio}".`, "ok");
+        await cargarInventario();
+      } catch (e) {
+        console.error(e);
+        setMsg(msgAsig, `Error al eliminar rango: ${e.message || e}`, "err");
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
     function getFilteredItems() {
       const estadoVal = filtroEstado.value;
       const canalVal = filtroCanal.value;
@@ -1186,17 +1286,44 @@
         filtroCanal.value = prevCanal;
       }
 
+      const prevRangoSel = rangoDestinoSelect.value;
+      rangoDestinoSelect.innerHTML = `<option value="__MANUAL__">Escribir rango / destino...</option>`;
+      sortedCanales.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        rangoDestinoSelect.appendChild(opt);
+      });
+      if ([...sortedCanales, "__MANUAL__"].includes(prevRangoSel)) {
+        rangoDestinoSelect.value = prevRangoSel;
+      }
+      sincronizarSelectorRango();
+
       channelsSummary.innerHTML = "";
       for (const [nombre, info] of map.entries()) {
         const card = document.createElement("div");
         card.className = "channel-card";
         card.innerHTML = `
-          <div class="channel-name">${nombre}</div>
-          <div class="channel-meta">
-            Total: <strong>${info.total}</strong> · Disponible: <strong>${info.disp}</strong> · Activada: <strong>${info.act}</strong>
-            ${info.tipo ? `<br>Modalidad: ${info.tipo}` : ""}
+          <div>
+            <div class="channel-name">${nombre}</div>
+            <div class="channel-meta">
+              Total: <strong>${info.total}</strong> · Disponible: <strong>${info.disp}</strong> · Activada: <strong>${info.act}</strong>
+              ${info.tipo ? `<br>Modalidad: ${info.tipo}` : ""}
+            </div>
           </div>
         `;
+
+        if (nombre !== "Sin asignar") {
+          const btnDelRange = document.createElement("button");
+          btnDelRange.className = "btn-del-range";
+          btnDelRange.type = "button";
+          btnDelRange.style.padding = "6px 10px";
+          btnDelRange.style.fontSize = "0.76rem";
+          btnDelRange.textContent = "Eliminar rango";
+          btnDelRange.onclick = () => eliminarRangoPorNombre(nombre, btnDelRange);
+          card.appendChild(btnDelRange);
+        }
+
         channelsSummary.appendChild(card);
       }
     }
@@ -1530,7 +1657,7 @@
     btnAsignar.addEventListener("click", async () => {
       const desde = Number(document.getElementById("rangoDesde").value);
       const hasta = Number(document.getElementById("rangoHasta").value);
-      const destino = (document.getElementById("rangoDestino").value || "").trim();
+      const destino = (rangoDestinoInput.value || "").trim();
       const tipo = document.getElementById("rangoTipo").value;
       const nota = (document.getElementById("rangoNota").value || "").trim();
 
@@ -1539,7 +1666,7 @@
         return;
       }
       if (!destino) {
-        setMsg(msgAsig, "Ingresá el nombre de la veterinaria, pet shop, Particular o venta.", "err");
+        setMsg(msgAsig, "Ingresá el nombre de la veterinaria, pet shop, Particular o rango.", "err");
         return;
       }
 
@@ -1555,6 +1682,7 @@
 
       btnAsignar.disabled = true;
       btnDesasignar.disabled = true;
+      btnEliminarRango.disabled = true;
       setMsg(msgAsig, `Asignando ${targets.length} chapitas a "${destino}"...`);
 
       try {
@@ -1577,6 +1705,7 @@
       } finally {
         btnAsignar.disabled = false;
         btnDesasignar.disabled = false;
+        btnEliminarRango.disabled = false;
       }
     });
 
@@ -1604,6 +1733,7 @@
 
       btnAsignar.disabled = true;
       btnDesasignar.disabled = true;
+      btnEliminarRango.disabled = true;
       setMsg(msgAsig, `Quitando destino de ${targets.length} chapitas...`);
 
       try {
@@ -1626,7 +1756,61 @@
       } finally {
         btnAsignar.disabled = false;
         btnDesasignar.disabled = false;
+        btnEliminarRango.disabled = false;
       }
+    });
+
+    btnEliminarRango.addEventListener("click", async () => {
+      const desde = Number(document.getElementById("rangoDesde").value);
+      const hasta = Number(document.getElementById("rangoHasta").value);
+      const destinoElegido = (rangoDestinoInput.value || "").trim();
+
+      if (desde && hasta && desde <= hasta) {
+        const targets = itemsCache.filter((item) => {
+          const n = Number(item.numeroInterno || 0);
+          return n >= desde && n <= hasta;
+        });
+        if (!targets.length) {
+          setMsg(msgAsig, `No se encontraron chapitas entre #${desde} y #${hasta}.`, "err");
+          return;
+        }
+        const ok = confirm(
+          `¿Eliminar permanentemente las ${targets.length} chapitas del rango #${desde} al #${hasta}?`
+        );
+        if (!ok) return;
+
+        btnAsignar.disabled = true;
+        btnDesasignar.disabled = true;
+        btnEliminarRango.disabled = true;
+        setMsg(msgAsig, `Eliminando ${targets.length} chapitas del rango #${desde} al #${hasta}...`);
+
+        try {
+          for (const item of targets) {
+            await deleteDoc(doc(db, "chapitasInventario", item.id));
+          }
+          registrarCambio(
+            "Rango eliminado",
+            `Se eliminaron ${targets.length} chapitas del rango #${desde} al #${hasta}.`
+          );
+          setMsg(msgAsig, `Listo: se eliminaron ${targets.length} chapitas (#${desde} al #${hasta}).`, "ok");
+          await cargarInventario();
+        } catch (e) {
+          console.error(e);
+          setMsg(msgAsig, `Error al eliminar rango: ${e.message || e}`, "err");
+        } finally {
+          btnAsignar.disabled = false;
+          btnDesasignar.disabled = false;
+          btnEliminarRango.disabled = false;
+        }
+        return;
+      }
+
+      if (destinoElegido) {
+        await eliminarRangoPorNombre(destinoElegido, btnEliminarRango);
+        return;
+      }
+
+      setMsg(msgAsig, "Indicá un rango ('Desde' y 'Hasta') o elegí un rango/destino para eliminar.", "err");
     });
 
     btnBajarLote.addEventListener("click", async () => {
