@@ -107,7 +107,6 @@
       line-height: 1.4;
     }
 
-    /* Barra superior con fondo azul suave */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -130,7 +129,6 @@
       border-color: #38bdf8;
     }
 
-    /* Sectores con colores fuertes y bien diferenciados */
     .panel {
       border-radius: 16px;
       padding: 16px;
@@ -239,13 +237,18 @@
       border: 1.5px solid #0284c7;
     }
 
+    .btn-assign-one {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #059669;
+    }
+
     .btn-del-one {
       background: #fee2e2;
       color: #991b1b;
       border: 1.5px solid #dc2626;
     }
 
-    /* Estadísticas con colores fuertes */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
@@ -290,7 +293,6 @@
     .channel-name { font-weight: 800; font-size: 0.96rem; margin-bottom: 4px; color: #0c4a6e; }
     .channel-meta { font-size: 0.82rem; color: #334155; line-height: 1.45; font-weight: 600; }
 
-    /* Barra de filtros */
     .filters-bar {
       display: flex;
       flex-wrap: wrap;
@@ -310,7 +312,6 @@
       border-color: #b45309;
     }
 
-    /* Grilla y tarjetas */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
@@ -356,7 +357,6 @@
       font-weight: 800;
     }
 
-    /* Disponible en verde */
     .b-disp { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
     .b-act { background: #dbeafe; color: #1e3a8a; border: 1px solid #3b82f6; }
     .b-dest { background: #e0f2fe; color: #075985; border: 1px solid #0284c7; }
@@ -417,6 +417,27 @@
       line-height: 1.35;
     }
 
+    .card-assign-box {
+      width: 100%;
+      background: #ecfdf5;
+      border: 1.5px solid #34d399;
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .card-assign-box select,
+    .card-assign-box input {
+      padding: 7px 9px;
+      font-size: 0.8rem;
+      border-width: 1.5px;
+      border-color: #059669;
+    }
+
     .actions {
       display: flex;
       gap: 6px;
@@ -442,7 +463,6 @@
     .ok { color: #15803d; }
     .err { color: #b91c1c; }
 
-    /* Modal de registro de cambios */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -578,9 +598,9 @@
       <div id="msgGen" class="msg"></div>
     </div>
 
-    <!-- Sector 2: Asignar o desasignar rango -->
+    <!-- Sector 2: Asignar o quitar rango -->
     <div class="panel panel-asig">
-      <h2>2. Asignar o desasignar veterinaria, pet shop o venta por rango</h2>
+      <h2>2. Asignar o quitar veterinaria, pet shop o venta por rango</h2>
       <div class="grid-controls">
         <div>
           <label for="rangoDesde">Desde QR #</label>
@@ -591,16 +611,8 @@
           <input id="rangoHasta" type="number" min="1" placeholder="Ej: 25" />
         </div>
         <div>
-          <label for="rangoDestinoSelect">Elegir destino creado o crear nuevo</label>
-          <select id="rangoDestinoSelect">
-            <option value="__NEW__">+ Crear nuevo destino...</option>
-          </select>
-          <input
-            id="rangoDestino"
-            type="text"
-            placeholder="Escribí el nombre del nuevo destino"
-            style="margin-top:6px;"
-          />
+          <label for="rangoDestino">Veterinaria / Pet shop / Venta</label>
+          <input id="rangoDestino" type="text" placeholder="Ej: Vet. San Bernardo" />
         </div>
         <div>
           <label for="rangoTipo">Modalidad</label>
@@ -742,8 +754,6 @@
     const btnCrear = document.getElementById("btnCrear");
     const btnAsignar = document.getElementById("btnAsignar");
     const btnDesasignar = document.getElementById("btnDesasignar");
-    const rangoDestinoSelect = document.getElementById("rangoDestinoSelect");
-    const rangoDestinoInput = document.getElementById("rangoDestino");
     const btnBajarLote = document.getElementById("btnBajarLote");
     const btnExportarPdf = document.getElementById("btnExportarPdf");
     const msgLogin = document.getElementById("msgLogin");
@@ -760,20 +770,9 @@
     const buscarTexto = document.getElementById("buscarTexto");
 
     let itemsCache = [];
+    let destinosCreadosCache = [];
     const existingIdsCache = new Set();
     const registroCambios = [];
-
-    function sincronizarInputDestino() {
-      if (rangoDestinoSelect.value === "__NEW__") {
-        rangoDestinoInput.classList.remove("hidden");
-        rangoDestinoInput.focus();
-      } else {
-        rangoDestinoInput.classList.add("hidden");
-        rangoDestinoInput.value = rangoDestinoSelect.value;
-      }
-    }
-
-    rangoDestinoSelect.addEventListener("change", sincronizarInputDestino);
 
     function registrarCambio(accion, detalle) {
       const ahora = new Date().toLocaleTimeString("es-AR", {
@@ -978,6 +977,33 @@
       }
     }
 
+    async function asignarDestinoUnidad(item, destino, btnEl) {
+      const numStr = padNum(item.numeroInterno);
+      const destinoLimpio = (destino || "").trim();
+      if (!destinoLimpio) {
+        setMsg(msgGeneral, `Elegí o escribí un destino para la chapita #${numStr}.`, "err");
+        return;
+      }
+
+      if (btnEl) btnEl.disabled = true;
+
+      try {
+        await updateDoc(doc(db, "chapitasInventario", item.id), {
+          canalDestino: destinoLimpio,
+          tipoEntrega: item.tipoEntrega || "Asignación individual",
+          fechaAsignacion: serverTimestamp()
+        });
+
+        registrarCambio("Asignación unitaria", `Chapita #${numStr} (${item.id}) asignada a "${destinoLimpio}".`);
+        await cargarInventario();
+        setMsg(msgGeneral, `Chapita #${numStr} (${item.id}) asignada a "${destinoLimpio}".`, "ok");
+      } catch (e) {
+        console.error(e);
+        setMsg(msgGeneral, `Error al asignar destino: ${e.message || e}`, "err");
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
     async function desasignarDestinoUnidad(item, btnEl) {
       const numStr = padNum(item.numeroInterno);
       const destinoPrevio = item.canalDestino || "destino";
@@ -1055,6 +1081,7 @@
       }
 
       const sortedCanales = [...canalesSet].sort((a, b) => a.localeCompare(b));
+      destinosCreadosCache = sortedCanales;
 
       const prevCanal = filtroCanal.value;
       filtroCanal.innerHTML = `<option value="">Todos los destinos / canales</option>`;
@@ -1067,19 +1094,6 @@
       if (sortedCanales.includes(prevCanal)) {
         filtroCanal.value = prevCanal;
       }
-
-      const prevDestinoSel = rangoDestinoSelect.value;
-      rangoDestinoSelect.innerHTML = `<option value="__NEW__">+ Crear nuevo destino...</option>`;
-      sortedCanales.forEach((c) => {
-        const opt = document.createElement("option");
-        opt.value = c;
-        opt.textContent = c;
-        rangoDestinoSelect.appendChild(opt);
-      });
-      if (sortedCanales.includes(prevDestinoSel)) {
-        rangoDestinoSelect.value = prevDestinoSel;
-      }
-      sincronizarInputDestino();
 
       channelsSummary.innerHTML = "";
       for (const [nombre, info] of map.entries()) {
@@ -1198,6 +1212,44 @@
           btnClearDest.textContent = "Quitar destino";
           btnClearDest.onclick = () => desasignarDestinoUnidad(item, btnClearDest);
           actionsEl.appendChild(btnClearDest);
+        } else {
+          const assignBox = document.createElement("div");
+          assignBox.className = "card-assign-box";
+
+          const selDest = document.createElement("select");
+          selDest.innerHTML = `<option value="__NEW__">+ Crear nuevo destino...</option>`;
+          destinosCreadosCache.forEach((d) => {
+            const opt = document.createElement("option");
+            opt.value = d;
+            opt.textContent = d;
+            selDest.appendChild(opt);
+          });
+
+          const inpNewDest = document.createElement("input");
+          inpNewDest.type = "text";
+          inpNewDest.placeholder = "Nombre del nuevo destino";
+
+          selDest.onchange = () => {
+            if (selDest.value === "__NEW__") {
+              inpNewDest.classList.remove("hidden");
+              inpNewDest.focus();
+            } else {
+              inpNewDest.classList.add("hidden");
+              inpNewDest.value = selDest.value;
+            }
+          };
+
+          const btnAssignOne = document.createElement("button");
+          btnAssignOne.className = "btn-assign-one";
+          btnAssignOne.type = "button";
+          btnAssignOne.textContent = "Asignar destino";
+          btnAssignOne.onclick = () => {
+            const elegido = selDest.value === "__NEW__" ? inpNewDest.value : selDest.value;
+            asignarDestinoUnidad(item, elegido, btnAssignOne);
+          };
+
+          assignBox.append(selDest, inpNewDest, btnAssignOne);
+          card.insertBefore(assignBox, actionsEl);
         }
 
         if (act) {
@@ -1367,7 +1419,7 @@
     btnAsignar.addEventListener("click", async () => {
       const desde = Number(document.getElementById("rangoDesde").value);
       const hasta = Number(document.getElementById("rangoHasta").value);
-      const destino = (rangoDestinoInput.value || "").trim();
+      const destino = (document.getElementById("rangoDestino").value || "").trim();
       const tipo = document.getElementById("rangoTipo").value;
       const nota = (document.getElementById("rangoNota").value || "").trim();
 
@@ -1376,7 +1428,7 @@
         return;
       }
       if (!destino) {
-        setMsg(msgAsig, "Elegí un destino ya creado o escribí uno nuevo.", "err");
+        setMsg(msgAsig, "Ingresá el nombre de la veterinaria, pet shop o venta.", "err");
         return;
       }
 
