@@ -8,47 +8,58 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --bg: #faf7f2;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #18181b;
-      --muted: #57534e;
-      --orange: #e85d04;
-      --orange-dark: #c2410c;
-      --amber: #f59e0b;
-      --amber-soft: #fef3c7;
-      --navy: #1d3557;
-      --navy-dark: #142640;
-      --teal: #0f766e;
-      --green: #15803d;
-      --green-soft: #dcfce7;
-      --sky: #0284c7;
-      --sky-soft: #e0f2fe;
-      --red: #dc2626;
-      --red-dark: #991b1b;
-      --red-soft: #fee2e2;
-      --border: #eadfd3;
-      --shadow: 0 10px 28px rgba(29, 53, 87, 0.08);
+      --text: #0f172a;
+      --muted: #475569;
+
+      --c-gen: #ea580c;
+      --c-gen-bg: #ffedd5;
+      --c-gen-border: #fb923c;
+
+      --c-asig: #047857;
+      --c-asig-bg: #d1fae5;
+      --c-asig-border: #34d399;
+
+      --c-png: #4f46e5;
+      --c-png-bg: #e0e7ff;
+      --c-png-border: #818cf8;
+
+      --c-pdf: #1e3a8a;
+      --c-pdf-bg: #dbeafe;
+      --c-pdf-border: #60a5fa;
+
+      --c-canal: #0369a1;
+      --c-canal-bg: #e0f2fe;
+      --c-canal-border: #38bdf8;
+
+      --c-filtro: #b45309;
+      --c-filtro-bg: #fef3c7;
+      --c-filtro-border: #fbbf24;
+
+      --c-danger: #b91c1c;
+      --c-danger-bg: #fee2e2;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: linear-gradient(180deg, #faf7f2 0%, #f3ece2 100%);
+      background: var(--bg);
       color: var(--text);
-      padding: 18px;
+      padding: 16px;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
     }
 
     .box {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
 
     .hidden { display: none !important; }
@@ -57,47 +68,46 @@
       max-width: 440px;
       margin: 56px auto;
       text-align: center;
-      border-top: 5px solid var(--orange);
+      border-top: 6px solid var(--c-gen);
     }
 
     .brand-pill {
       display: inline-block;
-      background: #fff0e5;
-      color: var(--orange);
+      background: var(--c-gen-bg);
+      color: var(--c-gen);
+      border: 1px solid var(--c-gen-border);
       font-weight: 800;
-      font-size: 0.78rem;
-      padding: 5px 12px;
+      font-size: 0.76rem;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
     }
 
     h1 {
-      margin: 0 0 6px;
-      font-size: 1.55rem;
-      color: var(--navy);
-      font-weight: 800;
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      color: var(--c-pdf);
+      font-weight: 900;
     }
 
-    h1 span { color: var(--orange); }
+    h1 span { color: var(--c-gen); }
 
     h2 {
       margin: 0 0 12px;
       font-size: 1.08rem;
-      color: var(--navy);
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
     }
 
     .muted {
       color: var(--muted);
       font-size: 0.9rem;
       margin: 0 0 14px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
+    /* Barra superior */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -105,27 +115,61 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 18px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid #f5ede3;
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 16px;
     }
 
+    .topbar h1 { color: #ffffff; }
+    .topbar .muted { color: #cbd5e1; }
+    .topbar .brand-pill {
+      background: #ea580c;
+      color: #ffffff;
+      border-color: #f97316;
+    }
+
+    /* Sectores con colores fuertes y bien diferenciados */
     .panel {
-      background: #fffcf8;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--orange);
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 3px 12px rgba(29, 53, 87, 0.04);
+      margin-bottom: 18px;
+      border: 2px solid;
     }
 
-    .panel-navy { border-left-color: var(--navy); background: #f8faff; }
-    .panel-teal { border-left-color: var(--teal); background: #f4fbfa; }
-    .panel-amber { border-left-color: var(--amber); background: #fffdf5; }
+    .panel-gen {
+      background: #fff7ed;
+      border-color: var(--c-gen);
+    }
+    .panel-gen h2 { color: #9a3412; }
+
+    .panel-asig {
+      background: #ecfdf5;
+      border-color: var(--c-asig);
+    }
+    .panel-asig h2 { color: #065f46; }
+
+    .panel-png {
+      background: #eef2ff;
+      border-color: var(--c-png);
+    }
+    .panel-png h2 { color: #3730a3; }
+
+    .panel-pdf {
+      background: #eff6ff;
+      border-color: var(--c-pdf);
+    }
+    .panel-pdf h2 { color: #1e3a8a; }
+
+    .panel-canal {
+      background: #f0f9ff;
+      border-color: var(--c-canal);
+    }
+    .panel-canal h2 { color: #075985; }
 
     .grid-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
       align-items: end;
     }
@@ -133,55 +177,74 @@
     label {
       display: block;
       font-size: 0.82rem;
-      font-weight: 700;
-      color: #292524;
-      margin-bottom: 6px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 5px;
     }
 
     input, select {
       width: 100%;
       padding: 10px 12px;
-      border: 1.5px solid #dfd3c3;
-      border-radius: 11px;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
       font-size: 0.94rem;
-      background: #fff;
-      color: var(--text);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 500;
     }
 
     input:focus, select:focus {
       outline: none;
-      border-color: var(--orange);
-      box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.14);
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.14);
     }
 
     button {
-      padding: 10px 15px;
+      padding: 10px 14px;
       border: 0;
-      border-radius: 11px;
-      font-weight: 700;
+      border-radius: 10px;
+      font-weight: 800;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
     }
 
     button:hover:not(:disabled) {
-      filter: brightness(0.96);
+      filter: brightness(0.95);
       transform: translateY(-1px);
     }
 
-    button:active:not(:disabled) { transform: translateY(0); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn-primary { background: linear-gradient(135deg, var(--orange), #f97316); color: #fff; }
-    .btn-accent { background: linear-gradient(135deg, var(--teal), #14b8a6); color: #fff; }
-    .btn-pdf { background: linear-gradient(135deg, var(--navy), #2b4c7e); color: #fff; }
-    .btn-danger { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; }
-    .btn-virgin { background: #fff4d6; color: #92400e; border: 1.5px solid #f59e0b; }
-    .btn-virgin:hover:not(:disabled) { background: #fde68a; }
-    .btn-secondary { background: #e7e2da; color: #1c1917; }
-    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid #d6c7b5; }
+    .btn-gen { background: var(--c-gen); color: #fff; }
+    .btn-asig { background: var(--c-asig); color: #fff; }
+    .btn-unassign { background: #ffffff; color: #065f46; border: 2px solid var(--c-asig); }
+    .btn-png { background: var(--c-png); color: #fff; }
+    .btn-pdf { background: var(--c-pdf); color: #fff; }
+    .btn-danger { background: var(--c-danger); color: #fff; }
+    .btn-log { background: #0284c7; color: #fff; }
+    .btn-refresh { background: #ffffff; color: #0f172a; border: 2px solid #ffffff; }
+    .btn-logout { background: #334155; color: #ffffff; border: 1px solid #64748b; }
 
+    .btn-reset-one {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #d97706;
+    }
+
+    .btn-clear-dest {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1.5px solid #0284c7;
+    }
+
+    .btn-del-one {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #dc2626;
+    }
+
+    /* Estadísticas con colores fuertes */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
@@ -190,30 +253,24 @@
     }
 
     .stat-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--orange);
-      border-radius: 15px;
+      border-radius: 14px;
       padding: 14px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+      border: 2px solid;
+      background: #ffffff;
     }
 
-    .stat-card.s-disp { border-top-color: var(--amber); }
-    .stat-card.s-act { border-top-color: var(--green); }
-    .stat-card.s-canal { border-top-color: var(--sky); }
+    .s-total { border-color: #1e293b; background: #f8fafc; }
+    .s-disp { border-color: #d97706; background: #fffbeb; }
+    .s-act { border-color: #15803d; background: #f0fdf4; }
+    .s-canal { border-color: #0284c7; background: #f0f9ff; }
 
-    .stat-num {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: var(--navy);
-    }
+    .stat-num { font-size: 1.55rem; font-weight: 900; line-height: 1.15; }
+    .s-total .stat-num { color: #0f172a; }
+    .s-disp .stat-num { color: #b45309; }
+    .s-act .stat-num { color: #15803d; }
+    .s-canal .stat-num { color: #0369a1; }
 
-    .stat-lbl {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 3px;
-    }
+    .stat-lbl { font-size: 0.8rem; font-weight: 700; color: #334155; margin-top: 4px; }
 
     .channels-grid {
       display: grid;
@@ -222,76 +279,64 @@
     }
 
     .channel-card {
-      border: 1px solid #d8e6f3;
-      border-left: 4px solid var(--sky);
-      border-radius: 13px;
+      border: 2px solid var(--c-canal-border);
+      border-left: 6px solid var(--c-canal);
+      border-radius: 12px;
       padding: 12px;
       background: #ffffff;
     }
 
-    .channel-name {
-      font-weight: 800;
-      font-size: 0.95rem;
-      margin-bottom: 4px;
-      color: var(--navy);
-    }
+    .channel-name { font-weight: 800; font-size: 0.96rem; margin-bottom: 4px; color: #0c4a6e; }
+    .channel-meta { font-size: 0.82rem; color: #334155; line-height: 1.45; font-weight: 600; }
 
-    .channel-meta {
-      font-size: 0.8rem;
-      color: #4b5563;
-      line-height: 1.45;
-    }
-
+    /* Barra de filtros */
     .filters-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-bottom: 16px;
-      background: #faf6f0;
+      margin-bottom: 18px;
+      background: #fef3c7;
+      border: 2px solid #d97706;
       padding: 12px;
       border-radius: 14px;
-      border: 1px solid var(--border);
     }
 
     .filters-bar input, .filters-bar select {
       width: auto;
-      min-width: 190px;
+      min-width: 180px;
       flex: 1 1 180px;
+      border-color: #b45309;
     }
 
+    /* Grilla y tarjetas */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 16px;
     }
 
     .card {
-      border: 1.5px solid var(--border);
+      border: 2px solid #94a3b8;
       border-radius: 16px;
-      padding: 15px;
+      padding: 14px;
       text-align: center;
-      background: #fff;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 4px 14px rgba(29, 53, 87, 0.05);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(29, 53, 87, 0.09);
+    .card.is-disponible {
+      border-color: #d97706;
+      border-top: 6px solid #d97706;
     }
 
-    .card.is-activated {
-      border-color: #86efac;
-      background: linear-gradient(180deg, #f4fdf7 0%, #ffffff 35%);
-    }
-
-    .card.is-virgin {
-      border-color: #fde68a;
-      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%);
+    .card.is-activada {
+      border-color: #16a34a;
+      border-top: 6px solid #16a34a;
+      background: #f0fdf4;
     }
 
     .badge-row {
@@ -306,36 +351,33 @@
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 800;
     }
 
-    .b-disp { background: var(--amber-soft); color: #92400e; }
-    .b-act { background: var(--green-soft); color: #166534; }
-    .b-dest { background: var(--sky-soft); color: #075985; }
+    .b-disp { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .b-act { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+    .b-dest { background: #e0f2fe; color: #075985; border: 1px solid #0284c7; }
 
-    .num-label {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--navy);
-      margin-bottom: 2px;
-    }
+    .num-label { font-size: 1rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
 
     .code {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.84rem;
-      color: var(--orange-dark);
-      background: #fff0e5;
-      padding: 2px 9px;
+      color: #9a3412;
+      background: #ffedd5;
+      border: 1px solid #fdba74;
+      padding: 2px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
 
     .pet-pill {
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #14532d;
-      background: #dcfce7;
+      background: #bbf7d0;
+      border: 1px solid #4ade80;
       padding: 4px 10px;
       border-radius: 8px;
       margin-bottom: 6px;
@@ -348,23 +390,23 @@
       align-items: center;
       margin: 6px 0;
       padding: 8px;
-      background: #fff;
-      border: 1.5px solid #f0e7dc;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
       border-radius: 12px;
     }
 
     .url-txt {
       font-size: 0.72rem;
-      color: #57534e;
+      color: #334155;
       word-break: break-all;
       margin: 6px 0 8px;
     }
 
     .dest-txt {
       font-size: 0.78rem;
-      color: #1f2937;
-      background: #f6f3ee;
-      border: 1px solid #ece3d6;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       padding: 7px 9px;
       width: 100%;
@@ -383,9 +425,9 @@
     }
 
     .actions button {
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      flex: 1 1 auto;
+      padding: 8px 9px;
+      font-size: 0.76rem;
+      flex: 1 1 46%;
     }
 
     .msg {
@@ -395,16 +437,87 @@
       min-height: 20px;
     }
 
-    .ok { color: var(--green); }
-    .err { color: var(--red-dark); }
+    .ok { color: #15803d; }
+    .err { color: #b91c1c; }
+
+    /* Modal de registro de cambios */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border: 3px solid #0284c7;
+      border-radius: 18px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      background: #0369a1;
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-head h3 { margin: 0; font-size: 1.05rem; font-weight: 900; }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    .log-item {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid #0284c7;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .log-time {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
   <div id="vistaLogin" class="box login-box">
     <span class="brand-pill">PATITAS SEGURAS SALTA</span>
     <h1>Generador de <span>QR</span></h1>
-    <p class="muted">Iniciá sesión con tu cuenta administradora de Google para gestionar lotes, activar/resetear chapitas y exportar plantillas.</p>
-    <button id="btnGoogle" class="btn-primary" type="button" style="width:100%;">Ingresar con Google</button>
+    <p class="muted">Iniciá sesión con tu cuenta administradora de Google para gestionar lotes, destinos y chapitas.</p>
+    <button id="btnGoogle" class="btn-gen" type="button" style="width:100%;">Ingresar con Google</button>
     <div id="msgLogin" class="msg"></div>
   </div>
 
@@ -416,25 +529,26 @@
         <p class="muted" id="txtUser" style="margin:2px 0 0;"></p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btnVerRegistro" class="btn-log" type="button">Registro de cambios (<span id="logCount">0</span>)</button>
         <button id="btnBorrarTodos" class="btn-danger" type="button">Borrar todos los QR</button>
-        <button id="btnRefrescar" class="btn-outline" type="button">Actualizar lista</button>
-        <button id="btnSalir" class="btn-secondary" type="button">Cerrar sesión</button>
+        <button id="btnRefrescar" class="btn-refresh" type="button">Actualizar lista</button>
+        <button id="btnSalir" class="btn-logout" type="button">Cerrar sesión</button>
       </div>
     </div>
-    <div id="msgBorrarTodos" class="msg" style="margin-top:-8px; margin-bottom:14px;"></div>
+    <div id="msgGeneral" class="msg" style="margin-top:-8px; margin-bottom:14px;"></div>
 
     <div class="stats-row">
-      <div class="stat-card">
+      <div class="stat-card s-total">
         <div class="stat-num" id="statTotal">0</div>
         <div class="stat-lbl">Total generadas</div>
       </div>
       <div class="stat-card s-disp">
         <div class="stat-num" id="statDisp">0</div>
-        <div class="stat-lbl">Vírgenes / Disponibles</div>
+        <div class="stat-lbl">Disponibles</div>
       </div>
       <div class="stat-card s-act">
         <div class="stat-num" id="statAct">0</div>
-        <div class="stat-lbl">Activadas por dueños</div>
+        <div class="stat-lbl">Activadas</div>
       </div>
       <div class="stat-card s-canal">
         <div class="stat-num" id="statAsignadas">0</div>
@@ -442,7 +556,8 @@
       </div>
     </div>
 
-    <div class="panel">
+    <!-- Sector 1: Generar tanda -->
+    <div class="panel panel-gen">
       <h2>1. Generar nueva tanda con ID aleatorio</h2>
       <div class="grid-controls">
         <div>
@@ -451,17 +566,18 @@
         </div>
         <div>
           <label for="canalInicial">Destino / Canal inicial (opcional)</label>
-          <input id="canalInicial" type="text" placeholder="Ej: Stock general o Venta directa" />
+          <input id="canalInicial" type="text" placeholder="Ej: Dejá vacío para asignar luego" />
         </div>
         <div>
-          <button id="btnCrear" class="btn-primary" type="button" style="width:100%;">Generar tanda</button>
+          <button id="btnCrear" class="btn-gen" type="button" style="width:100%;">Generar tanda</button>
         </div>
       </div>
       <div id="msgGen" class="msg"></div>
     </div>
 
-    <div class="panel panel-teal">
-      <h2>2. Asignar rango a veterinaria, pet shop o venta</h2>
+    <!-- Sector 2: Asignar o desasignar rango -->
+    <div class="panel panel-asig">
+      <h2>2. Asignar o desasignar veterinaria, pet shop o venta por rango</h2>
       <div class="grid-controls">
         <div>
           <label for="rangoDesde">Desde QR #</label>
@@ -472,7 +588,7 @@
           <input id="rangoHasta" type="number" min="1" placeholder="Ej: 25" />
         </div>
         <div>
-          <label for="rangoDestino">Veterinaria / Local / Canal</label>
+          <label for="rangoDestino">Veterinaria / Pet shop / Venta</label>
           <input id="rangoDestino" type="text" placeholder="Ej: Vet. San Bernardo" />
         </div>
         <div>
@@ -488,14 +604,16 @@
           <label for="rangoNota">Nota o fecha (opcional)</label>
           <input id="rangoNota" type="text" placeholder="Ej: Entregado 03/12" />
         </div>
-        <div>
-          <button id="btnAsignar" class="btn-accent" type="button" style="width:100%;">Asignar rango</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="btnAsignar" class="btn-asig" type="button" style="flex:1 1 100%;">Asignar rango</button>
+          <button id="btnDesasignar" class="btn-unassign" type="button" style="flex:1 1 100%;">Desasignar rango</button>
         </div>
       </div>
       <div id="msgAsig" class="msg"></div>
     </div>
 
-    <div class="panel panel-amber">
+    <!-- Sector 3: Descargar PNG -->
+    <div class="panel panel-png">
       <h2>3. Descargar lote de QR numerados (PNG con #001 diminuto abajo)</h2>
       <div class="grid-controls">
         <div>
@@ -507,13 +625,14 @@
           <input id="bajarHasta" type="number" min="1" placeholder="Ej: 20" />
         </div>
         <div>
-          <button id="btnBajarLote" class="btn-secondary" type="button" style="width:100%;">Descargar rango PNG</button>
+          <button id="btnBajarLote" class="btn-png" type="button" style="width:100%;">Descargar rango PNG</button>
         </div>
       </div>
       <div id="msgBajar" class="msg"></div>
     </div>
 
-    <div class="panel panel-navy">
+    <!-- Sector 4: Exportar PDF -->
+    <div class="panel panel-pdf">
       <h2>4. Exportar PDF para corte (QR 16×16 mm + marco de corte 21×21 mm)</h2>
       <div class="grid-controls">
         <div>
@@ -531,16 +650,18 @@
       <div id="msgPdf" class="msg"></div>
     </div>
 
-    <div class="panel panel-navy">
-      <h2>Seguimiento por veterinaria / canal</h2>
+    <!-- Sector 5: Seguimiento por canal -->
+    <div class="panel panel-canal">
+      <h2>5. Seguimiento por veterinaria, pet shop o venta</h2>
       <div id="channelsSummary" class="channels-grid"></div>
     </div>
 
+    <!-- Filtros -->
     <div class="filters-bar">
       <select id="filtroEstado">
         <option value="todas">Todos los estados</option>
-        <option value="disponible">Solo vírgenes / disponibles</option>
-        <option value="activada">Solo activadas</option>
+        <option value="disponible">Solo Disponible</option>
+        <option value="activada">Solo Activada</option>
         <option value="sin-asignar">Sin destino asignado</option>
       </select>
       <select id="filtroCanal">
@@ -550,6 +671,21 @@
     </div>
 
     <div id="lista" class="grid"></div>
+  </div>
+
+  <!-- Ventana / Modal de Registro de Cambios -->
+  <div id="modalRegistro" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tituloModalRegistro">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="tituloModalRegistro">Registro de cambios realizados</h3>
+        <button id="btnCerrarModal" class="btn-logout" type="button" style="padding:6px 12px;">Cerrar</button>
+      </div>
+      <div id="listaRegistro" class="modal-body"></div>
+      <div class="modal-foot">
+        <button id="btnLimpiarRegistro" class="btn-unassign" type="button">Limpiar registro de pantalla</button>
+        <button id="btnCerrarModalPie" class="btn-pdf" type="button">Listo</button>
+      </div>
+    </div>
   </div>
 
   <script type="module">
@@ -583,14 +719,22 @@
     const vistaApp = document.getElementById("vistaApp");
     const btnGoogle = document.getElementById("btnGoogle");
     const btnSalir = document.getElementById("btnSalir");
+    const btnVerRegistro = document.getElementById("btnVerRegistro");
+    const btnCerrarModal = document.getElementById("btnCerrarModal");
+    const btnCerrarModalPie = document.getElementById("btnCerrarModalPie");
+    const btnLimpiarRegistro = document.getElementById("btnLimpiarRegistro");
+    const modalRegistro = document.getElementById("modalRegistro");
+    const listaRegistro = document.getElementById("listaRegistro");
+    const logCountEl = document.getElementById("logCount");
     const btnBorrarTodos = document.getElementById("btnBorrarTodos");
     const btnRefrescar = document.getElementById("btnRefrescar");
     const btnCrear = document.getElementById("btnCrear");
     const btnAsignar = document.getElementById("btnAsignar");
+    const btnDesasignar = document.getElementById("btnDesasignar");
     const btnBajarLote = document.getElementById("btnBajarLote");
     const btnExportarPdf = document.getElementById("btnExportarPdf");
     const msgLogin = document.getElementById("msgLogin");
-    const msgBorrarTodos = document.getElementById("msgBorrarTodos");
+    const msgGeneral = document.getElementById("msgGeneral");
     const msgGen = document.getElementById("msgGen");
     const msgAsig = document.getElementById("msgAsig");
     const msgBajar = document.getElementById("msgBajar");
@@ -604,6 +748,55 @@
 
     let itemsCache = [];
     const existingIdsCache = new Set();
+    const registroCambios = [];
+
+    function registrarCambio(accion, detalle) {
+      const ahora = new Date().toLocaleTimeString("es-AR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      registroCambios.unshift({ hora: ahora, accion, detalle });
+      renderRegistroModal();
+    }
+
+    function renderRegistroModal() {
+      logCountEl.textContent = registroCambios.length;
+      if (!registroCambios.length) {
+        listaRegistro.innerHTML = `<p class="muted" style="margin:0; text-align:center;">Todavía no hay cambios registrados en esta sesión.</p>`;
+        return;
+      }
+      listaRegistro.innerHTML = registroCambios
+        .map(
+          (r) => `
+          <div class="log-item">
+            <div class="log-time">${r.hora} · <strong>${r.accion}</strong></div>
+            <div>${r.detalle}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function abrirModalRegistro() {
+      renderRegistroModal();
+      modalRegistro.classList.remove("hidden");
+    }
+
+    function cerrarModalRegistro() {
+      modalRegistro.classList.add("hidden");
+    }
+
+    btnVerRegistro.addEventListener("click", abrirModalRegistro);
+    btnCerrarModal.addEventListener("click", cerrarModalRegistro);
+    btnCerrarModalPie.addEventListener("click", cerrarModalRegistro);
+    btnLimpiarRegistro.addEventListener("click", () => {
+      registroCambios.length = 0;
+      renderRegistroModal();
+    });
+    modalRegistro.addEventListener("click", (e) => {
+      if (e.target === modalRegistro) cerrarModalRegistro();
+    });
 
     function randomId(len = 6) {
       let out = "";
@@ -717,11 +910,11 @@
       }
     }
 
-    async function dejarChapitaVirgen(item, btnEl) {
+    async function dejarChapitaDisponible(item, btnEl) {
       const numStr = padNum(item.numeroInterno);
       const mascotaTxt = item.nombreMascota ? ` de "${item.nombreMascota}"` : "";
       const ok = confirm(
-        `¿Dejar virgen la chapita #${numStr} (${item.id})${mascotaTxt}? Se borrarán los datos de activación y volverá a quedar disponible.`
+        `¿Volver a poner como Disponible la chapita #${numStr} (${item.id})${mascotaTxt}? Se borrarán los datos de activación.`
       );
       if (!ok) return;
 
@@ -750,11 +943,59 @@
           actualizadaEn: serverTimestamp()
         });
 
+        registrarCambio("Estado Disponible", `Chapita #${numStr} (${item.id}) pasó a Disponible.`);
         await cargarInventario();
-        setMsg(msgBorrarTodos, `Chapita #${numStr} (${item.id}) vuelta a dejar virgen.`, "ok");
+        setMsg(msgGeneral, `Chapita #${numStr} (${item.id}) marcada como Disponible.`, "ok");
       } catch (e) {
         console.error(e);
-        setMsg(msgBorrarTodos, `Error al dejar virgen: ${e.message || e}`, "err");
+        setMsg(msgGeneral, `Error al pasar a Disponible: ${e.message || e}`, "err");
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    async function desasignarDestinoUnidad(item, btnEl) {
+      const numStr = padNum(item.numeroInterno);
+      const destinoPrevio = item.canalDestino || "destino";
+      const ok = confirm(`¿Quitar el destino "${destinoPrevio}" de la chapita #${numStr} (${item.id})?`);
+      if (!ok) return;
+
+      if (btnEl) btnEl.disabled = true;
+
+      try {
+        await updateDoc(doc(db, "chapitasInventario", item.id), {
+          canalDestino: "",
+          tipoEntrega: "",
+          notaEntrega: "",
+          actualizadaEn: serverTimestamp()
+        });
+
+        registrarCambio("Destino quitado", `Se desasignó "${destinoPrevio}" de la chapita #${numStr} (${item.id}).`);
+        await cargarInventario();
+        setMsg(msgGeneral, `Destino quitado de la chapita #${numStr} (${item.id}).`, "ok");
+      } catch (e) {
+        console.error(e);
+        setMsg(msgGeneral, `Error al quitar destino: ${e.message || e}`, "err");
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    async function borrarChapitaUnidad(item, btnEl) {
+      const numStr = padNum(item.numeroInterno);
+      const ok = confirm(
+        `¿Borrar definitivamente la chapita #${numStr} (${item.id})? Esta acción no se puede deshacer.`
+      );
+      if (!ok) return;
+
+      if (btnEl) btnEl.disabled = true;
+
+      try {
+        await deleteDoc(doc(db, "chapitasInventario", item.id));
+        registrarCambio("Borrado unitario", `Se eliminó la chapita #${numStr} (${item.id}).`);
+        await cargarInventario();
+        setMsg(msgGeneral, `Se borró la chapita #${numStr} (${item.id}).`, "ok");
+      } catch (e) {
+        console.error(e);
+        setMsg(msgGeneral, `Error al borrar chapita: ${e.message || e}`, "err");
         if (btnEl) btnEl.disabled = false;
       }
     }
@@ -807,7 +1048,7 @@
         card.innerHTML = `
           <div class="channel-name">${nombre}</div>
           <div class="channel-meta">
-            Total: <strong>${info.total}</strong> · Vírgenes: <strong>${info.disp}</strong> · Activadas: <strong>${info.act}</strong>
+            Total: <strong>${info.total}</strong> · Disponible: <strong>${info.disp}</strong> · Activada: <strong>${info.act}</strong>
             ${info.tipo ? `<br>Modalidad: ${info.tipo}` : ""}
           </div>
         `;
@@ -856,20 +1097,21 @@
         const act = isActivada(item);
         const url = buildUrl(id);
         const qrId = `qr-${id}`;
+        const tieneDestino = Boolean((item.canalDestino || "").trim());
 
         const card = document.createElement("div");
-        card.className = `card ${act ? "is-activated" : "is-virgin"}`;
+        card.className = `card ${act ? "is-activada" : "is-disponible"}`;
 
         const badges = `
-          <span class="badge ${act ? "b-act" : "b-disp"}">${act ? "activada" : "virgen"}</span>
-          ${item.canalDestino ? `<span class="badge b-dest">${item.canalDestino}</span>` : ""}
+          <span class="badge ${act ? "b-act" : "b-disp"}">${act ? "Activada" : "Disponible"}</span>
+          ${tieneDestino ? `<span class="badge b-dest">${item.canalDestino}</span>` : ""}
         `;
 
         const mascotaHtml = act && item.nombreMascota
           ? `<div class="pet-pill">Mascota: ${item.nombreMascota}</div>`
           : "";
 
-        const destInfo = item.canalDestino
+        const destInfo = tieneDestino
           ? `<div class="dest-txt"><strong>Destino:</strong> ${item.canalDestino}${item.tipoEntrega ? ` (${item.tipoEntrega})` : ""}${item.notaEntrega ? `<br>${item.notaEntrega}` : ""}</div>`
           : `<div class="dest-txt">Sin destino asignado</div>`;
 
@@ -896,27 +1138,43 @@
         const actionsEl = card.querySelector(".actions");
 
         const btnPng = document.createElement("button");
-        btnPng.className = "btn-primary";
+        btnPng.className = "btn-png";
         btnPng.type = "button";
         btnPng.textContent = "Bajar QR #";
         btnPng.onclick = () => descargarPngDesdeContenedor(qrId, numStr);
 
         const btnNfc = document.createElement("button");
-        btnNfc.className = "btn-secondary";
+        btnNfc.className = "btn-pdf";
         btnNfc.type = "button";
         btnNfc.textContent = "Link NFC";
         btnNfc.onclick = () => copiarTexto(url, `Link NFC copiado:\n${url}`);
 
         actionsEl.append(btnPng, btnNfc);
 
-        if (act) {
-          const btnVirgen = document.createElement("button");
-          btnVirgen.className = "btn-virgin";
-          btnVirgen.type = "button";
-          btnVirgen.textContent = "Dejar virgen";
-          btnVirgen.onclick = () => dejarChapitaVirgen(item, btnVirgen);
-          actionsEl.appendChild(btnVirgen);
+        if (tieneDestino) {
+          const btnClearDest = document.createElement("button");
+          btnClearDest.className = "btn-clear-dest";
+          btnClearDest.type = "button";
+          btnClearDest.textContent = "Quitar destino";
+          btnClearDest.onclick = () => desasignarDestinoUnidad(item, btnClearDest);
+          actionsEl.appendChild(btnClearDest);
         }
+
+        if (act) {
+          const btnDisp = document.createElement("button");
+          btnDisp.className = "btn-reset-one";
+          btnDisp.type = "button";
+          btnDisp.textContent = "Poner Disponible";
+          btnDisp.onclick = () => dejarChapitaDisponible(item, btnDisp);
+          actionsEl.appendChild(btnDisp);
+        }
+
+        const btnDelOne = document.createElement("button");
+        btnDelOne.className = "btn-del-one";
+        btnDelOne.type = "button";
+        btnDelOne.textContent = "Borrar";
+        btnDelOne.onclick = () => borrarChapitaUnidad(item, btnDelOne);
+        actionsEl.appendChild(btnDelOne);
       }
     }
 
@@ -961,7 +1219,7 @@
     });
 
     btnBorrarTodos.addEventListener("click", async () => {
-      setMsg(msgBorrarTodos, "");
+      setMsg(msgGeneral, "");
       const snap = await getDocs(collection(db, "chapitasInventario"));
       const totalDocs = snap.size;
 
@@ -970,12 +1228,12 @@
         existingIdsCache.clear();
         actualizarStatsYCanales([]);
         renderLista();
-        setMsg(msgBorrarTodos, "No hay QR ni chapitas guardadas en chapitasInventario.", "ok");
+        setMsg(msgGeneral, "No hay QR guardados en chapitasInventario.", "ok");
         return;
       }
 
       const ok1 = confirm(
-        `Vas a borrar TODOS los ${totalDocs} QR / chapitas de "chapitasInventario". Esta acción no se puede deshacer. ¿Continuar?`
+        `Vas a borrar TODOS los ${totalDocs} QR de "chapitasInventario". Esta acción no se puede deshacer. ¿Continuar?`
       );
       if (!ok1) return;
 
@@ -987,7 +1245,7 @@
       btnBorrarTodos.disabled = true;
       btnRefrescar.disabled = true;
       btnCrear.disabled = true;
-      setMsg(msgBorrarTodos, `Borrando 0 de ${totalDocs} QR...`);
+      setMsg(msgGeneral, `Borrando 0 de ${totalDocs} QR...`);
 
       try {
         let borrados = 0;
@@ -995,7 +1253,7 @@
           await deleteDoc(doc(db, "chapitasInventario", docSnap.id));
           borrados++;
           if (borrados % 10 === 0 || borrados === totalDocs) {
-            setMsg(msgBorrarTodos, `Borrando ${borrados} de ${totalDocs} QR...`);
+            setMsg(msgGeneral, `Borrando ${borrados} de ${totalDocs} QR...`);
           }
         }
 
@@ -1003,10 +1261,11 @@
         existingIdsCache.clear();
         actualizarStatsYCanales([]);
         renderLista();
-        setMsg(msgBorrarTodos, `Listo: se borraron todos los ${borrados} QR de chapitasInventario.`, "ok");
+        registrarCambio("Borrado total", `Se eliminaron todos los ${borrados} QR del inventario.`);
+        setMsg(msgGeneral, `Listo: se borraron todos los ${borrados} QR de chapitasInventario.`, "ok");
       } catch (e) {
         console.error(e);
-        setMsg(msgBorrarTodos, `Error al borrar todo: ${e.message || e}`, "err");
+        setMsg(msgGeneral, `Error al borrar todo: ${e.message || e}`, "err");
       } finally {
         btnBorrarTodos.disabled = false;
         btnRefrescar.disabled = false;
@@ -1016,6 +1275,7 @@
 
     btnRefrescar.addEventListener("click", async () => {
       await cargarInventario();
+      registrarCambio("Actualización", "Se recargó la lista desde Firestore.");
     });
 
     btnCrear.addEventListener("click", async () => {
@@ -1049,6 +1309,12 @@
           }
         }
 
+        const desdeNuevo = padNum(currentMax + 1);
+        const hastaNuevo = padNum(currentMax + creadas);
+        registrarCambio(
+          "Nueva tanda",
+          `Se crearon ${creadas} chapitas (#${desdeNuevo} al #${hastaNuevo})${canalInicial ? ` para "${canalInicial}"` : " como Disponible"}.`
+        );
         setMsg(msgGen, `Listo: se crearon ${creadas} chapitas nuevas con ID aleatorio.`, "ok");
         await cargarInventario();
       } catch (e) {
@@ -1070,7 +1336,7 @@
         return;
       }
       if (!destino) {
-        setMsg(msgAsig, "Ingresá el nombre de la veterinaria, local o canal.", "err");
+        setMsg(msgAsig, "Ingresá el nombre de la veterinaria, pet shop o venta.", "err");
         return;
       }
 
@@ -1085,6 +1351,7 @@
       }
 
       btnAsignar.disabled = true;
+      btnDesasignar.disabled = true;
       setMsg(msgAsig, `Asignando ${targets.length} chapitas a "${destino}"...`);
 
       try {
@@ -1096,12 +1363,66 @@
             fechaAsignacion: serverTimestamp()
           });
         }
+        registrarCambio(
+          "Asignación de rango",
+          `${targets.length} chapitas (#${desde} al #${hasta}) asignadas a "${destino}" (${tipo}).`
+        );
         setMsg(msgAsig, `Listo: ${targets.length} chapitas (#${desde} al #${hasta}) asignadas a "${destino}".`, "ok");
         await cargarInventario();
       } catch (e) {
         setMsg(msgAsig, `Error al asignar rango: ${e.message || e}`, "err");
       } finally {
         btnAsignar.disabled = false;
+        btnDesasignar.disabled = false;
+      }
+    });
+
+    btnDesasignar.addEventListener("click", async () => {
+      const desde = Number(document.getElementById("rangoDesde").value);
+      const hasta = Number(document.getElementById("rangoHasta").value);
+
+      if (!desde || !hasta || desde > hasta) {
+        setMsg(msgAsig, "Indicá 'Desde QR #' y 'Hasta QR #' para desasignar el rango.", "err");
+        return;
+      }
+
+      const targets = itemsCache.filter((item) => {
+        const n = Number(item.numeroInterno || 0);
+        return n >= desde && n <= hasta;
+      });
+
+      if (!targets.length) {
+        setMsg(msgAsig, `No se encontraron chapitas entre #${desde} y #${hasta}.`, "err");
+        return;
+      }
+
+      const ok = confirm(`¿Desasignar el destino de ${targets.length} chapitas (#${desde} al #${hasta})?`);
+      if (!ok) return;
+
+      btnAsignar.disabled = true;
+      btnDesasignar.disabled = true;
+      setMsg(msgAsig, `Desasignando ${targets.length} chapitas...`);
+
+      try {
+        for (const item of targets) {
+          await updateDoc(doc(db, "chapitasInventario", item.id), {
+            canalDestino: "",
+            tipoEntrega: "",
+            notaEntrega: "",
+            actualizadaEn: serverTimestamp()
+          });
+        }
+        registrarCambio(
+          "Desasignación de rango",
+          `Se quitó el destino de ${targets.length} chapitas (#${desde} al #${hasta}).`
+        );
+        setMsg(msgAsig, `Listo: se desasignaron ${targets.length} chapitas (#${desde} al #${hasta}).`, "ok");
+        await cargarInventario();
+      } catch (e) {
+        setMsg(msgAsig, `Error al desasignar rango: ${e.message || e}`, "err");
+      } finally {
+        btnAsignar.disabled = false;
+        btnDesasignar.disabled = false;
       }
     });
 
@@ -1130,6 +1451,7 @@
         descargarPngDesdeContenedor(`qr-${item.id}`, padNum(item.numeroInterno));
         await new Promise((r) => setTimeout(r, 140));
       }
+      registrarCambio("Descarga PNG", `Se descargaron ${targets.length} PNG (#${desde} al #${hasta}).`);
       setMsg(msgBajar, `Descarga iniciada para ${targets.length} chapitas.`, "ok");
     });
 
@@ -1243,6 +1565,7 @@
 
         const nombreArchivo = `qr-16mm-corte-${padNum(desde)}-al-${padNum(hasta)}.pdf`;
         docPdf.save(nombreArchivo);
+        registrarCambio("Exportación PDF", `PDF ${nombreArchivo} con ${targets.length} QR de 16×16 mm.`);
         setMsg(
           msgPdf,
           `Listo: se descargó ${nombreArchivo} (${targets.length} QR de 16x16mm con marco de corte de 21x21mm).`,
