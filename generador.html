@@ -107,7 +107,7 @@
       line-height: 1.4;
     }
 
-    /* Barra superior */
+    /* Barra superior con fondo azul suave */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -115,18 +115,19 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 18px;
-      padding: 14px 16px;
-      background: #0f172a;
-      color: #ffffff;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+      border: 2px solid #7dd3fc;
+      color: #0f172a;
       border-radius: 16px;
     }
 
-    .topbar h1 { color: #ffffff; }
-    .topbar .muted { color: #cbd5e1; }
+    .topbar h1 { color: #0c4a6e; }
+    .topbar .muted { color: #334155; }
     .topbar .brand-pill {
-      background: #ea580c;
-      color: #ffffff;
-      border-color: #f97316;
+      background: #ffffff;
+      color: #0369a1;
+      border-color: #38bdf8;
     }
 
     /* Sectores con colores fuertes y bien diferenciados */
@@ -223,13 +224,13 @@
     .btn-pdf { background: var(--c-pdf); color: #fff; }
     .btn-danger { background: var(--c-danger); color: #fff; }
     .btn-log { background: #0284c7; color: #fff; }
-    .btn-refresh { background: #ffffff; color: #0f172a; border: 2px solid #ffffff; }
-    .btn-logout { background: #334155; color: #ffffff; border: 1px solid #64748b; }
+    .btn-refresh { background: #ffffff; color: #0c4a6e; border: 2px solid #38bdf8; }
+    .btn-logout { background: #ffffff; color: #334155; border: 2px solid #94a3b8; }
 
     .btn-reset-one {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1.5px solid #d97706;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #16a34a;
     }
 
     .btn-clear-dest {
@@ -260,14 +261,14 @@
     }
 
     .s-total { border-color: #1e293b; background: #f8fafc; }
-    .s-disp { border-color: #d97706; background: #fffbeb; }
-    .s-act { border-color: #15803d; background: #f0fdf4; }
+    .s-disp { border-color: #16a34a; background: #f0fdf4; }
+    .s-act { border-color: #0d9488; background: #f0fdfa; }
     .s-canal { border-color: #0284c7; background: #f0f9ff; }
 
     .stat-num { font-size: 1.55rem; font-weight: 900; line-height: 1.15; }
     .s-total .stat-num { color: #0f172a; }
-    .s-disp .stat-num { color: #b45309; }
-    .s-act .stat-num { color: #15803d; }
+    .s-disp .stat-num { color: #15803d; }
+    .s-act .stat-num { color: #0f766e; }
     .s-canal .stat-num { color: #0369a1; }
 
     .stat-lbl { font-size: 0.8rem; font-weight: 700; color: #334155; margin-top: 4px; }
@@ -329,14 +330,14 @@
     }
 
     .card.is-disponible {
-      border-color: #d97706;
-      border-top: 6px solid #d97706;
+      border-color: #16a34a;
+      border-top: 6px solid #16a34a;
     }
 
     .card.is-activada {
-      border-color: #16a34a;
-      border-top: 6px solid #16a34a;
-      background: #f0fdf4;
+      border-color: #0284c7;
+      border-top: 6px solid #0284c7;
+      background: #f8fafc;
     }
 
     .badge-row {
@@ -355,8 +356,9 @@
       font-weight: 800;
     }
 
-    .b-disp { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
-    .b-act { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+    /* Disponible en verde */
+    .b-disp { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+    .b-act { background: #dbeafe; color: #1e3a8a; border: 1px solid #3b82f6; }
     .b-dest { background: #e0f2fe; color: #075985; border: 1px solid #0284c7; }
 
     .num-label { font-size: 1rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
@@ -375,9 +377,9 @@
     .pet-pill {
       font-size: 0.78rem;
       font-weight: 800;
-      color: #14532d;
-      background: #bbf7d0;
-      border: 1px solid #4ade80;
+      color: #1e3a8a;
+      background: #dbeafe;
+      border: 1px solid #60a5fa;
       padding: 4px 10px;
       border-radius: 8px;
       margin-bottom: 6px;
@@ -444,7 +446,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.55);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -466,8 +468,9 @@
     }
 
     .modal-head {
-      background: #0369a1;
-      color: #ffffff;
+      background: #e0f2fe;
+      color: #0c4a6e;
+      border-bottom: 2px solid #7dd3fc;
       padding: 14px 18px;
       display: flex;
       justify-content: space-between;
@@ -544,7 +547,7 @@
       </div>
       <div class="stat-card s-disp">
         <div class="stat-num" id="statDisp">0</div>
-        <div class="stat-lbl">Disponibles</div>
+        <div class="stat-lbl">Disponible</div>
       </div>
       <div class="stat-card s-act">
         <div class="stat-num" id="statAct">0</div>
@@ -588,8 +591,16 @@
           <input id="rangoHasta" type="number" min="1" placeholder="Ej: 25" />
         </div>
         <div>
-          <label for="rangoDestino">Veterinaria / Pet shop / Venta</label>
-          <input id="rangoDestino" type="text" placeholder="Ej: Vet. San Bernardo" />
+          <label for="rangoDestinoSelect">Elegir destino creado o crear nuevo</label>
+          <select id="rangoDestinoSelect">
+            <option value="__NEW__">+ Crear nuevo destino...</option>
+          </select>
+          <input
+            id="rangoDestino"
+            type="text"
+            placeholder="Escribí el nombre del nuevo destino"
+            style="margin-top:6px;"
+          />
         </div>
         <div>
           <label for="rangoTipo">Modalidad</label>
@@ -606,7 +617,7 @@
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button id="btnAsignar" class="btn-asig" type="button" style="flex:1 1 100%;">Asignar rango</button>
-          <button id="btnDesasignar" class="btn-unassign" type="button" style="flex:1 1 100%;">Desasignar rango</button>
+          <button id="btnDesasignar" class="btn-unassign" type="button" style="flex:1 1 100%;">Quitar rango</button>
         </div>
       </div>
       <div id="msgAsig" class="msg"></div>
@@ -731,6 +742,8 @@
     const btnCrear = document.getElementById("btnCrear");
     const btnAsignar = document.getElementById("btnAsignar");
     const btnDesasignar = document.getElementById("btnDesasignar");
+    const rangoDestinoSelect = document.getElementById("rangoDestinoSelect");
+    const rangoDestinoInput = document.getElementById("rangoDestino");
     const btnBajarLote = document.getElementById("btnBajarLote");
     const btnExportarPdf = document.getElementById("btnExportarPdf");
     const msgLogin = document.getElementById("msgLogin");
@@ -749,6 +762,18 @@
     let itemsCache = [];
     const existingIdsCache = new Set();
     const registroCambios = [];
+
+    function sincronizarInputDestino() {
+      if (rangoDestinoSelect.value === "__NEW__") {
+        rangoDestinoInput.classList.remove("hidden");
+        rangoDestinoInput.focus();
+      } else {
+        rangoDestinoInput.classList.add("hidden");
+        rangoDestinoInput.value = rangoDestinoSelect.value;
+      }
+    }
+
+    rangoDestinoSelect.addEventListener("change", sincronizarInputDestino);
 
     function registrarCambio(accion, detalle) {
       const ahora = new Date().toLocaleTimeString("es-AR", {
@@ -1029,17 +1054,32 @@
         if (item.tipoEntrega) entry.tipo = item.tipoEntrega;
       }
 
+      const sortedCanales = [...canalesSet].sort((a, b) => a.localeCompare(b));
+
       const prevCanal = filtroCanal.value;
       filtroCanal.innerHTML = `<option value="">Todos los destinos / canales</option>`;
-      [...canalesSet].sort((a, b) => a.localeCompare(b)).forEach((c) => {
+      sortedCanales.forEach((c) => {
         const opt = document.createElement("option");
         opt.value = c;
         opt.textContent = c;
         filtroCanal.appendChild(opt);
       });
-      if ([...canalesSet].includes(prevCanal)) {
+      if (sortedCanales.includes(prevCanal)) {
         filtroCanal.value = prevCanal;
       }
+
+      const prevDestinoSel = rangoDestinoSelect.value;
+      rangoDestinoSelect.innerHTML = `<option value="__NEW__">+ Crear nuevo destino...</option>`;
+      sortedCanales.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        rangoDestinoSelect.appendChild(opt);
+      });
+      if (sortedCanales.includes(prevDestinoSel)) {
+        rangoDestinoSelect.value = prevDestinoSel;
+      }
+      sincronizarInputDestino();
 
       channelsSummary.innerHTML = "";
       for (const [nombre, info] of map.entries()) {
@@ -1327,7 +1367,7 @@
     btnAsignar.addEventListener("click", async () => {
       const desde = Number(document.getElementById("rangoDesde").value);
       const hasta = Number(document.getElementById("rangoHasta").value);
-      const destino = (document.getElementById("rangoDestino").value || "").trim();
+      const destino = (rangoDestinoInput.value || "").trim();
       const tipo = document.getElementById("rangoTipo").value;
       const nota = (document.getElementById("rangoNota").value || "").trim();
 
@@ -1336,7 +1376,7 @@
         return;
       }
       if (!destino) {
-        setMsg(msgAsig, "Ingresá el nombre de la veterinaria, pet shop o venta.", "err");
+        setMsg(msgAsig, "Elegí un destino ya creado o escribí uno nuevo.", "err");
         return;
       }
 
@@ -1382,7 +1422,7 @@
       const hasta = Number(document.getElementById("rangoHasta").value);
 
       if (!desde || !hasta || desde > hasta) {
-        setMsg(msgAsig, "Indicá 'Desde QR #' y 'Hasta QR #' para desasignar el rango.", "err");
+        setMsg(msgAsig, "Indicá 'Desde QR #' y 'Hasta QR #' para quitar el rango.", "err");
         return;
       }
 
@@ -1396,12 +1436,12 @@
         return;
       }
 
-      const ok = confirm(`¿Desasignar el destino de ${targets.length} chapitas (#${desde} al #${hasta})?`);
+      const ok = confirm(`¿Quitar el destino de ${targets.length} chapitas (#${desde} al #${hasta})?`);
       if (!ok) return;
 
       btnAsignar.disabled = true;
       btnDesasignar.disabled = true;
-      setMsg(msgAsig, `Desasignando ${targets.length} chapitas...`);
+      setMsg(msgAsig, `Quitando destino de ${targets.length} chapitas...`);
 
       try {
         for (const item of targets) {
@@ -1413,13 +1453,13 @@
           });
         }
         registrarCambio(
-          "Desasignación de rango",
+          "Quitar rango",
           `Se quitó el destino de ${targets.length} chapitas (#${desde} al #${hasta}).`
         );
-        setMsg(msgAsig, `Listo: se desasignaron ${targets.length} chapitas (#${desde} al #${hasta}).`, "ok");
+        setMsg(msgAsig, `Listo: se quitó el destino de ${targets.length} chapitas (#${desde} al #${hasta}).`, "ok");
         await cargarInventario();
       } catch (e) {
-        setMsg(msgAsig, `Error al desasignar rango: ${e.message || e}`, "err");
+        setMsg(msgAsig, `Error al quitar rango: ${e.message || e}`, "err");
       } finally {
         btnAsignar.disabled = false;
         btnDesasignar.disabled = false;
