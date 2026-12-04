@@ -6,22 +6,25 @@
   <title>Patitas Seguras Salta | Chapitas QR + NFC</title>
   <style>
     :root {
-      --bg: #faf7f2;
+      --bg: #fff9f2;
+      --bg-grad: radial-gradient(circle at top right, #ffe8d1 0%, #fff9f2 45%, #eef5ff 100%);
       --card: #ffffff;
-      --text: #18181b;
-      --muted: #52525b;
-      --primary: #e85d04;
-      --primary-hover: #cf5102;
-      --accent: #f48c06;
-      --navy: #1d3557;
-      --wa: #1f6f50;
-      --wa-hover: #17563e;
-      --call: #244c6b;
-      --call-hover: #1a384f;
-      --loc: #7c5821;
-      --loc-hover: #614418;
-      --border: #eadfd3;
-      --radius: 16px;
+      --text: #141824;
+      --muted: #555e70;
+      --primary: #ff6b00;
+      --primary-hover: #e25800;
+      --accent: #ffb703;
+      --coral: #ff4d6d;
+      --navy: #162b4d;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --call: #2563eb;
+      --call-hover: #1d4ed8;
+      --loc: #d97706;
+      --loc-hover: #b45309;
+      --border: #f0e2d2;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(22, 43, 77, 0.07);
     }
 
     * { box-sizing: border-box; }
@@ -30,8 +33,9 @@
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
+      background-image: var(--bg-grad);
       color: var(--text);
-      padding: 14px;
+      padding: 16px;
       display: flex;
       justify-content: center;
       min-height: 100vh;
@@ -42,25 +46,25 @@
       max-width: 480px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding-bottom: 24px;
+      gap: 14px;
+      padding-bottom: 28px;
     }
 
     .home-wrap {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      padding-bottom: 36px;
+      gap: 20px;
+      padding-bottom: 40px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
 
     .topbar {
@@ -71,116 +75,128 @@
     }
 
     .brand {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 1.08rem;
+      font-weight: 800;
       color: var(--navy);
       margin: 0;
     }
 
     .tag-pill {
       font-size: 0.76rem;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-weight: 700;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: #fff0e5;
-      color: var(--primary);
+      background: linear-gradient(135deg, #fff0e3, #ffd8b8);
+      color: var(--primary-hover);
       white-space: nowrap;
     }
 
     .tag-pill.virgin {
-      background: #fff4d6;
-      color: #8a5200;
+      background: linear-gradient(135deg, #fff3c4, #ffd166);
+      color: #7c4700;
     }
 
     .tag-pill.error {
-      background: #f8e6e6;
-      color: #8b2626;
+      background: #ffe4e6;
+      color: #9f1239;
     }
 
     /* Página principal (sin ?id=) */
     .home-nav {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 20px;
+      padding: 15px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+      box-shadow: var(--shadow);
     }
 
     .home-logo {
-      font-size: 1.2rem;
-      font-weight: 800;
+      font-size: 1.25rem;
+      font-weight: 900;
       color: var(--navy);
       margin: 0;
+      letter-spacing: -0.02em;
     }
 
     .home-logo span {
-      color: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--coral));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .home-nav-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .home-nav-links a {
       color: var(--navy);
       text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .home-nav-links a:hover {
+      background: #fff0e3;
       color: var(--primary);
     }
 
     .hero-card {
-      background: var(--card);
+      background: linear-gradient(135deg, #ffffff 0%, #fff7ee 65%, #eef6ff 100%);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 24px;
+      padding: 28px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
+      gap: 26px;
       align-items: center;
+      box-shadow: var(--shadow);
     }
 
     @media (max-width: 760px) {
       .hero-card {
         grid-template-columns: 1fr;
-        padding: 18px;
+        padding: 20px;
       }
     }
 
     .hero-badge {
       display: inline-block;
-      background: #fff0e5;
-      color: var(--primary);
+      background: linear-gradient(135deg, #ff6b00, #ff9248);
+      color: #ffffff;
       font-weight: 700;
       font-size: 0.8rem;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25);
     }
 
     .hero-title {
-      font-size: 2rem;
-      line-height: 1.15;
+      font-size: 2.15rem;
+      line-height: 1.12;
       margin: 0 0 12px;
       color: var(--navy);
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: -0.025em;
     }
 
     .hero-sub {
       color: var(--muted);
       font-size: 1rem;
-      line-height: 1.55;
-      margin: 0 0 18px;
+      line-height: 1.58;
+      margin: 0 0 20px;
     }
 
     .hero-actions {
@@ -190,33 +206,36 @@
     }
 
     .product-box {
-      background: #fffaf4;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      background: #ffffff;
+      border: 2px solid #ffe0c2;
+      border-radius: 20px;
+      padding: 18px;
       text-align: center;
+      box-shadow: 0 12px 24px rgba(255, 107, 0, 0.1);
     }
 
     .product-img {
       width: 100%;
       max-height: 250px;
       object-fit: cover;
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 12px;
-      background: #f3ece2;
+      background: #fff2e5;
     }
 
     .price-tag {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 6px 0 4px;
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--coral));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 8px 0 4px;
     }
 
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
 
     @media (max-width: 760px) {
@@ -229,35 +248,43 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(22, 43, 77, 0.1);
     }
 
     .step-num {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
-      font-weight: 800;
-      font-size: 0.9rem;
+      font-weight: 900;
+      font-size: 0.95rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(255, 107, 0, 0.25);
     }
 
     .home-footer {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--navy), #234375);
+      color: #f8fafc;
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 18px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
       font-size: 0.9rem;
-      color: var(--muted);
+      box-shadow: var(--shadow);
     }
 
     /* Vista rescate / activación */
@@ -268,7 +295,7 @@
 
     .pet-photo-wrap {
       width: 100%;
-      background: #e9ecef;
+      background: #fff2e5;
       position: relative;
       display: flex;
       align-items: center;
@@ -292,72 +319,73 @@
       align-items: center;
       justify-content: center;
       color: var(--muted);
-      background: #f4f5f7;
-      font-size: 0.9rem;
+      background: linear-gradient(135deg, #fff5eb, #eef5ff);
+      font-size: 0.92rem;
+      font-weight: 600;
       gap: 4px;
     }
 
     .rescue-body {
-      padding: 18px;
+      padding: 20px;
     }
 
     .pet-title {
-      font-size: 1.75rem;
-      font-weight: 800;
+      font-size: 1.85rem;
+      font-weight: 900;
       margin: 0;
       line-height: 1.15;
-      color: var(--text);
-      letter-spacing: -0.01em;
+      color: var(--navy);
+      letter-spacing: -0.02em;
     }
 
     .pet-subtitle {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: var(--muted);
-      margin: 6px 0 12px;
-      line-height: 1.45;
+      margin: 6px 0 14px;
+      line-height: 1.48;
       white-space: pre-line;
     }
 
     .alert-box {
-      background: #faf7f0;
-      border: 1px solid #e6d7b5;
-      border-left: 3px solid var(--loc);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 15px;
+      background: linear-gradient(135deg, #fff8e6, #ffefc7);
+      border: 1px solid #ffd166;
+      border-left: 4px solid var(--loc);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
     }
 
     .alert-box-title {
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--loc);
+      color: #9c5700;
       margin-bottom: 4px;
     }
 
     .alert-box-text {
-      font-size: 0.95rem;
-      font-weight: 500;
+      font-size: 0.96rem;
+      font-weight: 600;
       color: #27272a;
       margin: 0;
-      line-height: 1.42;
+      line-height: 1.45;
       white-space: pre-line;
     }
 
     .contact-section {
-      background: #f8f9fa;
+      background: linear-gradient(180deg, #fffaf4 0%, #f5f9ff 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 15px;
     }
 
     .contact-label {
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--muted);
+      color: var(--navy);
       margin-bottom: 10px;
       display: block;
     }
@@ -365,10 +393,10 @@
     .btn {
       width: 100%;
       border: 0;
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 13px 16px;
-      font-size: 0.96rem;
-      font-weight: 600;
+      font-size: 0.97rem;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -376,53 +404,68 @@
       gap: 8px;
       text-decoration: none;
       letter-spacing: 0.01em;
-      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.1s ease, background 0.16s ease, box-shadow 0.16s ease, opacity 0.15s ease;
     }
 
     .btn-inline {
       width: auto;
     }
 
-    .btn:active { transform: scale(0.99); }
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
 
     .btn-wa {
-      background: var(--wa);
+      background: linear-gradient(135deg, #16a34a, #15803d);
       color: #fff;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
     }
-    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-wa:hover { background: linear-gradient(135deg, #15803d, #166534); }
 
     .btn-call {
-      background: var(--call);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #fff;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
     }
-    .btn-call:hover { background: var(--call-hover); }
+    .btn-call:hover { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
 
     .btn-loc {
       background: #ffffff;
-      color: var(--loc);
-      border: 1px solid #d4b47c;
+      color: var(--loc-hover);
+      border: 1.5px solid #f59e0b;
     }
     .btn-loc:hover {
-      background: #faf7f0;
-      border-color: var(--loc);
+      background: #fffbeb;
+      border-color: var(--loc-hover);
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), #ff8800);
       color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 107, 0, 0.25);
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--primary-hover), var(--primary)); }
 
     .btn-navy {
-      background: var(--navy);
+      background: linear-gradient(135deg, var(--navy), #25477a);
       color: #fff;
+      box-shadow: 0 6px 14px rgba(22, 43, 77, 0.2);
     }
 
     .btn-secondary {
-      background: #e4e6e9;
+      background: #eef1f6;
       color: var(--text);
     }
 
@@ -430,7 +473,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 9px;
     }
 
     .backup-actions .btn {
@@ -440,9 +483,9 @@
     }
 
     .owner-bar {
-      background: #fff0e5;
-      border: 1px solid #f5c9a8;
-      border-radius: 12px;
+      background: #fff0e3;
+      border: 1px solid #ffc999;
+      border-radius: 14px;
       padding: 11px 14px;
       display: flex;
       align-items: center;
@@ -453,8 +496,8 @@
 
     .owner-bar span {
       font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--primary);
+      font-weight: 700;
+      color: var(--primary-hover);
     }
 
     .user-bar {
@@ -462,9 +505,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #f4f5f7;
+      background: #f5f7fb;
       padding: 10px 12px;
-      border-radius: 11px;
+      border-radius: 12px;
       font-size: 0.85rem;
       margin-bottom: 14px;
     }
@@ -473,8 +516,9 @@
       width: auto;
       padding: 6px 12px;
       font-size: 0.8rem;
-      border-radius: 8px;
+      border-radius: 9px;
       margin: 0;
+      box-shadow: none;
     }
 
     .form-group {
@@ -484,9 +528,9 @@
     label {
       display: block;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 5px;
-      color: var(--text);
+      color: var(--navy);
     }
 
     .helper {
@@ -499,17 +543,19 @@
     input[type="tel"],
     textarea {
       width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #cfd4da;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border: 1.5px solid #dde3ec;
+      border-radius: 11px;
       font-size: 0.96rem;
       font-family: inherit;
       background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.14);
     }
 
     .textarea-desc {
@@ -536,34 +582,36 @@
     }
 
     .chip {
-      border: 1px solid #cfd4da;
-      background: #f8f9fa;
-      color: #3f3f46;
+      border: 1px solid #ffd5b0;
+      background: #fff7ef;
+      color: var(--navy);
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .chip:hover {
+      background: var(--primary);
       border-color: var(--primary);
-      color: var(--primary);
+      color: #fff;
     }
 
     .photo-upload-box {
-      border: 1px dashed #c5ccd4;
-      border-radius: 12px;
-      padding: 12px;
+      border: 1.5px dashed #ffb57a;
+      border-radius: 14px;
+      padding: 14px;
       text-align: center;
-      background: #f8f9fa;
+      background: #fffaf4;
     }
 
     .photo-preview {
       width: 100%;
       max-height: 240px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 11px;
       margin-top: 10px;
       display: none;
     }
@@ -574,13 +622,13 @@
 
     .msg {
       padding: 12px 14px;
-      border-radius: 11px;
+      border-radius: 12px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       display: none;
     }
-    .msg.ok { display: block; background: #e6f4ec; color: #17563e; }
-    .msg.err { display: block; background: #f8e6e6; color: #8b2626; }
+    .msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .msg.err { display: block; background: #ffe4e6; color: #9f1239; }
 
     .hidden { display: none !important; }
   </style>
@@ -632,7 +680,7 @@
           alt="Chapita Patitas Seguras con QR y NFC"
           class="product-img"
         />
-        <div style="font-weight: 700; color: var(--navy);">Chapita Huella QR + NFC</div>
+        <div style="font-weight: 800; color: var(--navy); font-size: 1.05rem;">Chapita Huella QR + NFC</div>
         <div class="helper">Sin pilas · Sin cuotas mensuales · Activación rápida</div>
         <div class="price-tag">$10.000</div>
         <a
@@ -650,22 +698,22 @@
     <section id="como-funciona" class="steps-grid">
       <div class="step-card">
         <div class="step-num">1</div>
-        <h3 style="margin: 0 0 6px; font-size: 1.02rem; color: var(--navy);">Activás en segundos</h3>
-        <p style="margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45;">
+        <h3 style="margin: 0 0 6px; font-size: 1.04rem; color: var(--navy);">Activás en segundos</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5;">
           Escaneás tu chapita nueva, entrás con Google y cargás foto, nombre, señas, cuidados y teléfono.
         </p>
       </div>
       <div class="step-card">
         <div class="step-num">2</div>
-        <h3 style="margin: 0 0 6px; font-size: 1.02rem; color: var(--navy);">QR + NFC en el collar</h3>
-        <p style="margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45;">
+        <h3 style="margin: 0 0 6px; font-size: 1.04rem; color: var(--navy);">QR + NFC en el collar</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5;">
           Funciona con cámara QR o acercando un celular con NFC, sin que nadie tenga que descargar apps.
         </p>
       </div>
       <div class="step-card">
         <div class="step-num">3</div>
-        <h3 style="margin: 0 0 6px; font-size: 1.02rem; color: var(--navy);">Aviso y ubicación</h3>
-        <p style="margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45;">
+        <h3 style="margin: 0 0 6px; font-size: 1.04rem; color: var(--navy);">Aviso y ubicación</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5;">
           Quien encuentre a tu mascota puede mandarte WhatsApp, llamarte o compartir su ubicación al instante.
         </p>
       </div>
@@ -744,7 +792,7 @@
     </div>
 
     <div id="vistaLogin" class="card hidden">
-      <h2 style="margin:0 0 6px; font-size:1.2rem;">Activación de chapita</h2>
+      <h2 style="margin:0 0 6px; font-size:1.2rem; color: var(--navy);">Activación de chapita</h2>
       <p style="margin:0 0 14px; color: var(--muted); font-size:0.95rem;">
         Iniciá sesión con tu cuenta de Google para cargar la foto y los datos de tu mascota.
       </p>
@@ -759,7 +807,7 @@
         <button id="btnSalir" type="button" class="btn btn-secondary btn-mini">Salir</button>
       </div>
 
-      <h2 id="tituloForm" style="margin:0 0 12px; font-size:1.15rem;">Datos de tu mascota</h2>
+      <h2 id="tituloForm" style="margin:0 0 12px; font-size:1.15rem; color: var(--navy);">Datos de tu mascota</h2>
 
       <form id="formMascota">
         <div class="form-group">
@@ -1090,14 +1138,12 @@
     }
 
     async function verificarChapita() {
-      // Sin código en la URL -> mostrar página principal comercial
       if (!chapitaId) {
         flujoChapita.classList.add("hidden");
         vistaPrincipal.classList.remove("hidden");
         return;
       }
 
-      // Con código en la URL -> abrir flujo de chapita
       vistaPrincipal.classList.add("hidden");
       flujoChapita.classList.remove("hidden");
       barraSuperior.classList.remove("hidden");
