@@ -23,6 +23,23 @@
       --border: #e2e8f0;
       --radius: 20px;
       --shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+
+      /* Paleta por sector de datos */
+      --sec-photo-bg: #fff7ed;
+      --sec-photo-border: #fed7aa;
+      --sec-photo-accent: #c2410c;
+
+      --sec-pet-bg: #eff6ff;
+      --sec-pet-border: #bfdbfe;
+      --sec-pet-accent: #1d4ed8;
+
+      --sec-contact-bg: #ecfdf5;
+      --sec-contact-border: #a7f3d0;
+      --sec-contact-accent: #047857;
+
+      --sec-care-bg: #fffbeb;
+      --sec-care-border: #fde68a;
+      --sec-care-accent: #b45309;
     }
 
     * { box-sizing: border-box; }
@@ -139,12 +156,62 @@
       border-bottom: 1px solid var(--border);
     }
 
+    /* Bloques diferenciados por sector */
+    .sector-box {
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--border);
+    }
+
+    .sector-header {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .sector-photo {
+      background: var(--sec-photo-bg);
+      border-color: var(--sec-photo-border);
+    }
+    .sector-photo .sector-header {
+      color: var(--sec-photo-accent);
+    }
+
+    .sector-pet {
+      background: var(--sec-pet-bg);
+      border-color: var(--sec-pet-border);
+    }
+    .sector-pet .sector-header {
+      color: var(--sec-pet-accent);
+    }
+
+    .sector-contact {
+      background: var(--sec-contact-bg);
+      border-color: var(--sec-contact-border);
+    }
+    .sector-contact .sector-header {
+      color: var(--sec-contact-accent);
+    }
+
+    .sector-care {
+      background: var(--sec-care-bg);
+      border-color: var(--sec-care-border);
+    }
+    .sector-care .sector-header {
+      color: var(--sec-care-accent);
+    }
+
     .form-group {
-      margin-bottom: 18px;
-      padding: 14px;
-      border-radius: 16px;
-      background: #f8fafc;
-      border: 1px solid #edf2f7;
+      margin-bottom: 14px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
     }
 
     .field-label {
@@ -154,7 +221,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--navy);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .helper {
@@ -185,8 +252,24 @@
       box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.14);
     }
 
+    .sector-pet input:focus,
+    .sector-pet textarea:focus {
+      border-color: var(--sec-pet-accent);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14);
+    }
+
+    .sector-contact input:focus {
+      border-color: var(--sec-contact-accent);
+      box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.14);
+    }
+
+    .sector-care textarea:focus {
+      border-color: var(--sec-care-accent);
+      box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.14);
+    }
+
     .textarea-desc {
-      min-height: 120px;
+      min-height: 115px;
       resize: vertical;
     }
 
@@ -196,7 +279,7 @@
     }
 
     .photo-upload-box {
-      border: 1.5px dashed #cbd5e1;
+      border: 1.5px dashed rgba(194, 65, 12, 0.35);
       border-radius: 14px;
       padding: 14px;
       text-align: center;
@@ -266,9 +349,9 @@
     }
 
     .chip {
-      border: 1px solid #cbd5e1;
+      border: 1px solid #f59e0b;
       background: #ffffff;
-      color: var(--navy);
+      color: #92400e;
       border-radius: 999px;
       padding: 7px 13px;
       font-size: 0.8rem;
@@ -278,9 +361,8 @@
     }
 
     .chip:hover:not(.selected) {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary-hover);
+      background: #fef3c7;
+      border-color: #d97706;
     }
 
     .chip.selected {
@@ -421,13 +503,17 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 14px;
+      background: var(--sec-photo-bg);
+      border: 1px solid var(--sec-photo-border);
+      border-radius: 14px;
+      padding: 8px;
     }
 
     .rescue-gallery img {
       width: 100%;
       height: 130px;
       object-fit: cover;
-      border-radius: 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
     }
 
@@ -458,8 +544,8 @@
     }
 
     .meta-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
+      background: var(--sec-pet-bg);
+      border: 1px solid var(--sec-pet-border);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 0.92rem;
@@ -470,14 +556,14 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--muted);
+      color: var(--sec-pet-accent);
       display: block;
       margin-bottom: 3px;
     }
 
     .alert-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
+      background: var(--sec-care-bg);
+      border: 1px solid var(--sec-care-border);
       border-left: 4px solid var(--loc);
       border-radius: 14px;
       padding: 13px 15px;
@@ -489,7 +575,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #92400e;
+      color: var(--sec-care-accent);
       margin-bottom: 4px;
     }
 
@@ -503,8 +589,8 @@
     }
 
     .contact-section {
-      background: #f8fafc;
-      border: 1px solid var(--border);
+      background: var(--sec-contact-bg);
+      border: 1.5px solid var(--sec-contact-border);
       border-radius: 16px;
       padding: 15px;
     }
@@ -514,7 +600,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--navy);
+      color: var(--sec-contact-accent);
       margin-bottom: 10px;
       display: block;
     }
@@ -923,92 +1009,112 @@
       <h2 id="tituloForm" class="form-section-title">DATOS DE TU MASCOTA</h2>
 
       <form id="formMascota">
-        <div class="form-group">
-          <label for="inputFoto" class="field-label">FOTO DE TU MASCOTA</label>
-          <div class="photo-upload-box">
-            <input id="inputFoto" type="file" accept="image/*" style="width:100%; font-size:0.88rem;" />
-            <div class="helper">Foto principal para reconocerla al instante.</div>
-            <img id="previewFoto" class="photo-preview" alt="Vista previa principal" />
+        <!-- Sector 1: Fotos -->
+        <div class="sector-box sector-photo">
+          <div class="sector-header">FOTOS DE LA MASCOTA</div>
+
+          <div class="form-group">
+            <label for="inputFoto" class="field-label">FOTO DE TU MASCOTA</label>
+            <div class="photo-upload-box">
+              <input id="inputFoto" type="file" accept="image/*" style="width:100%; font-size:0.88rem;" />
+              <div class="helper">Foto principal para reconocerla al instante.</div>
+              <img id="previewFoto" class="photo-preview" alt="Vista previa principal" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inputFotosExtra" class="field-label">FOTOS OPCIONALES (HASTA 4 FOTOS MÁS)</label>
+            <div class="photo-upload-box">
+              <input id="inputFotosExtra" type="file" accept="image/*" multiple style="width:100%; font-size:0.88rem;" />
+              <div class="helper">Podés sumar hasta 4 fotos adicionales (manchas, cuerpo entero, collar o desde otro ángulo).</div>
+              <div id="previewFotosExtra" class="extra-photos-grid hidden"></div>
+            </div>
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="inputFotosExtra" class="field-label">FOTOS OPCIONALES (HASTA 4 FOTOS MÁS)</label>
-          <div class="photo-upload-box">
-            <input id="inputFotosExtra" type="file" accept="image/*" multiple style="width:100%; font-size:0.88rem;" />
-            <div class="helper">Podés sumar hasta 4 fotos adicionales (manchas, cuerpo entero, collar o desde otro ángulo).</div>
-            <div id="previewFotosExtra" class="extra-photos-grid hidden"></div>
+        <!-- Sector 2: Identidad y aspecto -->
+        <div class="sector-box sector-pet">
+          <div class="sector-header">IDENTIDAD Y ASPECTO</div>
+
+          <div class="form-group">
+            <label for="nombreMascota" class="field-label">NOMBRE DE LA MASCOTA *</label>
+            <input id="nombreMascota" type="text" required placeholder="Ej: Paco" />
+          </div>
+
+          <div class="form-group">
+            <label for="raza" class="field-label">RAZA O DESCRIPCIÓN FÍSICA</label>
+            <textarea
+              id="raza"
+              class="textarea-desc"
+              placeholder="Contá con detalle cómo es: raza o cruza, color de pelaje, manchas, porte, si usa collar o chapita..."
+            ></textarea>
+            <div class="helper">Escribí con tranquilidad todo lo que ayude a identificarlo a simple vista.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="edadTamano" class="field-label">EDAD O TAMAÑO APROXIMADO</label>
+            <input id="edadTamano" type="text" placeholder="Ej: Adulto mediano, unos 4 años / Cachorro chico" />
+          </div>
+
+          <div class="form-group">
+            <label for="senias" class="field-label">SEÑAS O COLLAR</label>
+            <input id="senias" type="text" placeholder="Ej: Collar rojo, mancha blanca en el pecho" />
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="nombreMascota" class="field-label">NOMBRE DE LA MASCOTA *</label>
-          <input id="nombreMascota" type="text" required placeholder="Ej: Paco" />
-        </div>
+        <!-- Sector 3: Contacto -->
+        <div class="sector-box sector-contact">
+          <div class="sector-header">TELÉFONOS DE CONTACTO</div>
 
-        <div class="form-group">
-          <label for="raza" class="field-label">RAZA O DESCRIPCIÓN FÍSICA</label>
-          <textarea
-            id="raza"
-            class="textarea-desc"
-            placeholder="Contá con detalle cómo es: raza o cruza, color de pelaje, manchas, porte, si usa collar o chapita..."
-          ></textarea>
-          <div class="helper">Escribí con tranquilidad todo lo que ayude a identificarlo a simple vista.</div>
-        </div>
-
-        <div class="form-group">
-          <label for="edadTamano" class="field-label">EDAD O TAMAÑO APROXIMADO</label>
-          <input id="edadTamano" type="text" placeholder="Ej: Adulto mediano, unos 4 años / Cachorro chico" />
-        </div>
-
-        <div class="form-group">
-          <label for="senias" class="field-label">SEÑAS O COLLAR</label>
-          <input id="senias" type="text" placeholder="Ej: Collar rojo, mancha blanca en el pecho" />
-        </div>
-
-        <div class="form-group">
-          <label for="telefonoUnico" class="field-label">TELÉFONO / WHATSAPP *</label>
-          <input
-            id="telefonoUnico"
-            type="tel"
-            inputmode="tel"
-            required
-            placeholder="Ej: 3875123456"
-          />
-          <div class="helper">Ingresá característica y número en un solo espacio (sin 0 y sin 15, ej: 3875123456).</div>
-        </div>
-
-        <div class="form-group">
-          <label for="telefonoAltUnico" class="field-label">TELÉFONO ALTERNATIVO / RESPALDO</label>
-          <input
-            id="telefonoAltUnico"
-            type="tel"
-            inputmode="tel"
-            placeholder="Ej: 3874987654"
-          />
-          <div class="helper">Opcional: otro número por si el principal no atiende en el momento.</div>
-        </div>
-
-        <div class="form-group">
-          <label for="nota" class="field-label">CARACTERÍSTICAS Y CUIDADOS IMPORTANTES</label>
-          <div class="chips" id="chipsContainer">
-            <button type="button" class="chip" data-chip="Es amigable.">Es amigable</button>
-            <button type="button" class="chip" data-chip="Asustadizo/a.">Asustadizo/a</button>
-            <button type="button" class="chip" data-chip="Toma medicación.">Toma medicación</button>
-            <button type="button" class="chip" data-chip="Tiene alergias.">Tiene alergias</button>
-            <button type="button" class="chip" data-chip="Se lleva bien con perros.">Se lleva bien con perros</button>
-            <button type="button" class="chip" data-chip="Se lleva bien con gatos.">Se lleva bien con gatos</button>
-            <button type="button" class="chip" data-chip="Trato calmo / paciente.">Trato calmo / paciente</button>
-            <button type="button" class="chip" data-chip="Castrado/a.">Castrado/a</button>
-            <button type="button" class="chip" data-chip="Chipeado / con carnet.">Chipeado / con carnet</button>
-            <button type="button" class="chip" data-chip="Se escapa fácil.">Se escapa fácil</button>
+          <div class="form-group">
+            <label for="telefonoUnico" class="field-label">TELÉFONO / WHATSAPP *</label>
+            <input
+              id="telefonoUnico"
+              type="tel"
+              inputmode="tel"
+              required
+              placeholder="Ej: 3875123456"
+            />
+            <div class="helper">Ingresá característica y número en un solo espacio (sin 0 y sin 15, ej: 3875123456).</div>
           </div>
-          <textarea
-            id="nota"
-            class="textarea-notes"
-            placeholder="Tocá los botones de arriba o escribí acá remedios, horarios, miedos o cómo acercarse..."
-          ></textarea>
-          <div class="helper">Cada característica predeterminada se marca una sola vez y queda en gris.</div>
+
+          <div class="form-group">
+            <label for="telefonoAltUnico" class="field-label">TELÉFONO ALTERNATIVO / RESPALDO</label>
+            <input
+              id="telefonoAltUnico"
+              type="tel"
+              inputmode="tel"
+              placeholder="Ej: 3874987654"
+            />
+            <div class="helper">Opcional: otro número por si el principal no atiende en el momento.</div>
+          </div>
+        </div>
+
+        <!-- Sector 4: Características y cuidados -->
+        <div class="sector-box sector-care">
+          <div class="sector-header">CUIDADOS Y CONDUCTA</div>
+
+          <div class="form-group">
+            <label for="nota" class="field-label">CARACTERÍSTICAS Y CUIDADOS IMPORTANTES</label>
+            <div class="chips" id="chipsContainer">
+              <button type="button" class="chip" data-chip="Es amigable.">Es amigable</button>
+              <button type="button" class="chip" data-chip="Asustadizo/a.">Asustadizo/a</button>
+              <button type="button" class="chip" data-chip="Toma medicación.">Toma medicación</button>
+              <button type="button" class="chip" data-chip="Tiene alergias.">Tiene alergias</button>
+              <button type="button" class="chip" data-chip="Se lleva bien con perros.">Se lleva bien con perros</button>
+              <button type="button" class="chip" data-chip="Se lleva bien con gatos.">Se lleva bien con gatos</button>
+              <button type="button" class="chip" data-chip="Trato calmo / paciente.">Trato calmo / paciente</button>
+              <button type="button" class="chip" data-chip="Castrado/a.">Castrado/a</button>
+              <button type="button" class="chip" data-chip="Chipeado / con carnet.">Chipeado / con carnet</button>
+              <button type="button" class="chip" data-chip="Se escapa fácil.">Se escapa fácil</button>
+            </div>
+            <textarea
+              id="nota"
+              class="textarea-notes"
+              placeholder="Tocá los botones de arriba o escribí acá remedios, horarios, miedos o cómo acercarse..."
+            ></textarea>
+            <div class="helper">Cada característica predeterminada se marca una sola vez y queda en gris.</div>
+          </div>
         </div>
 
         <button id="btnGuardar" type="submit" class="btn btn-primary">
