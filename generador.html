@@ -219,6 +219,7 @@
     .btn-asig { background: var(--c-asig); color: #fff; }
     .btn-unassign { background: #ffffff; color: #065f46; border: 2px solid var(--c-asig); }
     .btn-del-range { background: #fee2e2; color: #991b1b; border: 2px solid #dc2626; }
+    .btn-view-dest { background: #e0f2fe; color: #075985; border: 1.5px solid #0284c7; }
     .btn-png { background: var(--c-png); color: #fff; }
     .btn-pdf { background: var(--c-pdf); color: #fff; }
     .btn-danger { background: var(--c-danger); color: #fff; }
@@ -297,6 +298,7 @@
 
     .channel-name { font-weight: 800; font-size: 0.96rem; margin-bottom: 4px; color: #0c4a6e; }
     .channel-meta { font-size: 0.82rem; color: #334155; line-height: 1.45; font-weight: 600; }
+    .channel-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .filters-bar {
       display: flex;
@@ -639,7 +641,7 @@
           <input
             id="rangoDestino"
             type="text"
-            placeholder="Ej: Particular o Vet. San Bernardo"
+            placeholder="Ej: Particular o Vet. San Cayetano"
             style="margin-top:6px;"
           />
         </div>
@@ -706,30 +708,29 @@
 
     <!-- Sector 5: Seguimiento por canal -->
     <div class="panel panel-canal">
-      <h2>5. Seguimiento y gestión de rangos / destinos</h2>
+      <h2>5. Seguimiento y vista por veterinaria, pet shop o Particular</h2>
       <div id="channelsSummary" class="channels-grid"></div>
     </div>
 
-    <!-- Filtros y agrupación por rango -->
+    <!-- Filtros, vista por destino y vista de a 10 / 20 / 50 / 100 -->
     <div class="filters-bar">
-      <select id="filtroEstado">
+      <select id="filtroEstado" aria-label="Filtrar por estado">
         <option value="todas">Todos los estados</option>
         <option value="disponible">Solo Disponible</option>
         <option value="activada">Solo Activada</option>
         <option value="sin-asignar">Sin destino asignado</option>
       </select>
-      <select id="filtroCanal">
-        <option value="">Todos los destinos / canales</option>
+      <select id="filtroCanal" aria-label="Ver QR de un destino">
+        <option value="">Todos los destinos (Ver todos)</option>
       </select>
-      <select id="tamanoGrupo">
-        <option value="20" selected>Agrupar de a 20 QR</option>
-        <option value="10">Agrupar de a 10 QR</option>
-        <option value="50">Agrupar de a 50 QR</option>
-        <option value="100">Agrupar de a 100 QR</option>
-        <option value="0">Ver todos sin agrupar</option>
+      <select id="tamanoGrupo" aria-label="Cantidad de QR por vista">
+        <option value="10">Ver de a 10 QR</option>
+        <option value="20" selected>Ver de a 20 QR</option>
+        <option value="50">Ver de a 50 QR</option>
+        <option value="100">Ver de a 100 QR</option>
       </select>
-      <select id="bloqueRango">
-        <option value="0">Rango actual</option>
+      <select id="bloqueRango" aria-label="Seleccionar tramo de QR">
+        <option value="0">Tramo actual</option>
       </select>
       <input id="buscarTexto" type="text" placeholder="Buscar por # número, ID, mascota o destino..." />
     </div>
@@ -1213,10 +1214,10 @@
     }
 
     function syncRangeSelector(filtrados) {
-      const size = Number(tamanoGrupo.value || 0);
-      if (!size || !filtrados.length) {
+      const size = Math.max(10, Number(tamanoGrupo.value || 20));
+      if (!filtrados.length) {
         bloqueRango.classList.add("hidden");
-        bloqueRango.innerHTML = `<option value="0">Rango actual</option>`;
+        bloqueRango.innerHTML = `<option value="0">Tramo actual</option>`;
         return;
       }
 
@@ -1231,7 +1232,7 @@
         const lastNum = padNum(chunk[chunk.length - 1].numeroInterno);
         const opt = document.createElement("option");
         opt.value = String(g);
-        opt.textContent = `Rango #${firstNum} – #${lastNum} (${chunk.length})`;
+        opt.textContent = `Tramo ${g + 1}: #${firstNum}–#${lastNum} (${chunk.length})`;
         bloqueRango.appendChild(opt);
       }
 
@@ -1275,7 +1276,7 @@
       destinosCreadosCache = sortedCanales;
 
       const prevCanal = filtroCanal.value;
-      filtroCanal.innerHTML = `<option value="">Todos los destinos / canales</option>`;
+      filtroCanal.innerHTML = `<option value="">Todos los destinos (Ver todos)</option>`;
       sortedCanales.forEach((c) => {
         const opt = document.createElement("option");
         opt.value = c;
@@ -1313,7 +1314,24 @@
           </div>
         `;
 
+        const actionsWrap = document.createElement("div");
+        actionsWrap.className = "channel-actions";
+
         if (nombre !== "Sin asignar") {
+          const btnViewDest = document.createElement("button");
+          btnViewDest.className = "btn-view-dest";
+          btnViewDest.type = "button";
+          btnViewDest.style.padding = "6px 10px";
+          btnViewDest.style.fontSize = "0.76rem";
+          btnViewDest.textContent = "Ver QR de este destino";
+          btnViewDest.onclick = () => {
+            filtroCanal.value = nombre;
+            bloqueRango.value = "0";
+            renderLista();
+            lista.scrollIntoView({ behavior: "smooth", block: "start" });
+          };
+          actionsWrap.appendChild(btnViewDest);
+
           const btnDelRange = document.createElement("button");
           btnDelRange.className = "btn-del-range";
           btnDelRange.type = "button";
@@ -1321,7 +1339,11 @@
           btnDelRange.style.fontSize = "0.76rem";
           btnDelRange.textContent = "Eliminar rango";
           btnDelRange.onclick = () => eliminarRangoPorNombre(nombre, btnDelRange);
-          card.appendChild(btnDelRange);
+          actionsWrap.appendChild(btnDelRange);
+        }
+
+        if (actionsWrap.children.length) {
+          card.appendChild(actionsWrap);
         }
 
         channelsSummary.appendChild(card);
@@ -1340,41 +1362,45 @@
         return;
       }
 
-      const size = Number(tamanoGrupo.value || 0);
-      let visibles = filtrados;
+      const size = Math.max(10, Number(tamanoGrupo.value || 20));
+      const totalGroups = Math.ceil(filtrados.length / size);
+      const groupIdx = Math.min(Number(bloqueRango.value || 0), totalGroups - 1);
+      const startIdx = groupIdx * size;
+      const visibles = filtrados.slice(startIdx, startIdx + size);
 
-      if (size > 0) {
-        const totalGroups = Math.ceil(filtrados.length / size);
-        const groupIdx = Math.min(Number(bloqueRango.value || 0), totalGroups - 1);
-        const startIdx = groupIdx * size;
-        visibles = filtrados.slice(startIdx, startIdx + size);
+      const destinoActivoTxt = filtroCanal.value ? ` · Destino: <strong>${filtroCanal.value}</strong>` : "";
+      infoRango.classList.remove("hidden");
+      infoRango.innerHTML = `
+        <span>Mostrando <strong>${visibles.length}</strong> de <strong>${filtrados.length}</strong> QR (Vista de a ${size} · Tramo ${groupIdx + 1} de ${totalGroups})${destinoActivoTxt}</span>
+        <span style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${filtroCanal.value ? `<button id="btnLimpiarDestino" class="btn-view-dest" type="button" style="padding:5px 10px; font-size:0.78rem;">Ver todos los destinos</button>` : ""}
+          <button id="btnRangoPrev" class="btn-unassign" type="button" style="padding:5px 10px; font-size:0.78rem;" ${groupIdx <= 0 ? "disabled" : ""}>← Anterior</button>
+          <button id="btnRangoNext" class="btn-asig" type="button" style="padding:5px 10px; font-size:0.78rem;" ${groupIdx >= totalGroups - 1 ? "disabled" : ""}>Siguiente →</button>
+        </span>
+      `;
 
-        infoRango.classList.remove("hidden");
-        infoRango.innerHTML = `
-          <span>Mostrando <strong>${visibles.length}</strong> QR de <strong>${filtrados.length}</strong> filtrados (Bloque ${groupIdx + 1} de ${totalGroups})</span>
-          <span style="display:flex; gap:6px;">
-            <button id="btnRangoPrev" class="btn-unassign" type="button" style="padding:5px 10px; font-size:0.78rem;" ${groupIdx <= 0 ? "disabled" : ""}>← Anterior</button>
-            <button id="btnRangoNext" class="btn-asig" type="button" style="padding:5px 10px; font-size:0.78rem;" ${groupIdx >= totalGroups - 1 ? "disabled" : ""}>Siguiente →</button>
-          </span>
-        `;
+      const btnLimpiarDestino = document.getElementById("btnLimpiarDestino");
+      if (btnLimpiarDestino) {
+        btnLimpiarDestino.onclick = () => {
+          filtroCanal.value = "";
+          bloqueRango.value = "0";
+          renderLista();
+        };
+      }
 
-        const btnPrev = document.getElementById("btnRangoPrev");
-        const btnNext = document.getElementById("btnRangoNext");
-        if (btnPrev) {
-          btnPrev.onclick = () => {
-            bloqueRango.value = String(Math.max(0, groupIdx - 1));
-            renderLista();
-          };
-        }
-        if (btnNext) {
-          btnNext.onclick = () => {
-            bloqueRango.value = String(Math.min(totalGroups - 1, groupIdx + 1));
-            renderLista();
-          };
-        }
-      } else {
-        infoRango.classList.remove("hidden");
-        infoRango.innerHTML = `<span>Mostrando todos los <strong>${filtrados.length}</strong> QR filtrados sin agrupar</span>`;
+      const btnPrev = document.getElementById("btnRangoPrev");
+      const btnNext = document.getElementById("btnRangoNext");
+      if (btnPrev) {
+        btnPrev.onclick = () => {
+          bloqueRango.value = String(Math.max(0, groupIdx - 1));
+          renderLista();
+        };
+      }
+      if (btnNext) {
+        btnNext.onclick = () => {
+          bloqueRango.value = String(Math.min(totalGroups - 1, groupIdx + 1));
+          renderLista();
+        };
       }
 
       for (const item of visibles) {
@@ -1657,7 +1683,7 @@
     btnAsignar.addEventListener("click", async () => {
       const desde = Number(document.getElementById("rangoDesde").value);
       const hasta = Number(document.getElementById("rangoHasta").value);
-      const destino = (rangoDestinoInput.value || "").trim();
+      const destino = (document.getElementById("rangoDestino").value || "").trim();
       const tipo = document.getElementById("rangoTipo").value;
       const nota = (document.getElementById("rangoNota").value || "").trim();
 
@@ -1877,7 +1903,7 @@
       if (faltantes.length) {
         setMsg(
           msgPdf,
-          "Algunos QR del rango no están visibles en la grilla actual (por filtros, búsqueda o agrupación). Poné 'Ver todos sin agrupar', 'Todos los estados', 'Todos los destinos' y limpiá el buscador para exportar el rango completo.",
+          "Algunos QR del rango no están visibles en la grilla actual. Poné 'Todos los estados', 'Todos los destinos', limpiá el buscador y avanzá por los tramos correspondientes para exportar el rango completo.",
           "err"
         );
         return;
