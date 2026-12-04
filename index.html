@@ -6,25 +6,23 @@
   <title>Patitas Seguras Salta | Chapitas QR + NFC</title>
   <style>
     :root {
-      --bg: #fff9f2;
-      --bg-grad: radial-gradient(circle at top right, #ffe8d1 0%, #fff9f2 45%, #eef5ff 100%);
+      --bg: #f6f8fb;
+      --bg-grad: radial-gradient(circle at 10% 0%, #fff0e2 0%, #f6f8fb 48%, #e9f1ff 100%);
       --card: #ffffff;
-      --text: #141824;
-      --muted: #555e70;
-      --primary: #ff6b00;
-      --primary-hover: #e25800;
-      --accent: #ffb703;
-      --coral: #ff4d6d;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #f97316;
+      --primary-hover: #ea580c;
+      --primary-soft: #fff7ed;
       --navy: #162b4d;
       --wa: #16a34a;
       --wa-hover: #15803d;
       --call: #2563eb;
       --call-hover: #1d4ed8;
       --loc: #d97706;
-      --loc-hover: #b45309;
-      --border: #f0e2d2;
-      --radius: 18px;
-      --shadow: 0 10px 28px rgba(22, 43, 77, 0.07);
+      --border: #e2e8f0;
+      --radius: 20px;
+      --shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; }
@@ -43,11 +41,11 @@
 
     .app {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      padding-bottom: 28px;
+      padding-bottom: 32px;
     }
 
     .home-wrap {
@@ -63,7 +61,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow);
     }
 
@@ -71,40 +69,494 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .brand {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--navy);
       margin: 0;
+      letter-spacing: -0.01em;
     }
 
     .tag-pill {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #fff0e3, #ffd8b8);
+      background: var(--primary-soft);
       color: var(--primary-hover);
+      border: 1px solid #fed7aa;
       white-space: nowrap;
     }
 
     .tag-pill.virgin {
-      background: linear-gradient(135deg, #fff3c4, #ffd166);
-      color: #7c4700;
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
     }
 
     .tag-pill.error {
       background: #ffe4e6;
       color: #9f1239;
+      border-color: #fecdd3;
     }
 
-    /* Página principal (sin ?id=) */
+    .welcome-banner {
+      background: linear-gradient(135deg, #fff7ed 0%, #eff6ff 100%);
+      border: 1px solid #fed7aa;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .welcome-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .welcome-sub {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .form-section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .helper {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.14);
+    }
+
+    .textarea-desc {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .textarea-notes {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .photo-upload-box {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+
+    .photo-upload-box:hover {
+      border-color: var(--primary);
+    }
+
+    .photo-preview {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .photo-preview.show {
+      display: block;
+    }
+
+    .extra-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .extra-photo-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      aspect-ratio: 4 / 3;
+    }
+
+    .extra-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .btn-remove-photo {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover:not(.selected) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+    }
+
+    .chip.selected {
+      background: #cbd5e1;
+      color: #475569;
+      border-color: #94a3b8;
+      cursor: default;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #fb923c);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+    }
+
+    .btn-navy {
+      background: linear-gradient(135deg, var(--navy), #26487e);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-inline {
+      width: auto;
+    }
+
+    .btn-mini {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+      margin: 0;
+      box-shadow: none;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .owner-bar {
+      background: var(--primary-soft);
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .owner-bar span {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary-hover);
+    }
+
+    /* Vista rescate */
+    .rescue-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .pet-photo-wrap {
+      width: 100%;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .pet-photo-large {
+      width: 100%;
+      max-height: 410px;
+      min-height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pet-photo-placeholder {
+      width: 100%;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .rescue-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .rescue-gallery img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .rescue-body {
+      padding: 20px;
+    }
+
+    .pet-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+      color: var(--navy);
+    }
+
+    .pet-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 6px 0 14px;
+      line-height: 1.48;
+      white-space: pre-line;
+    }
+
+    .extra-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .meta-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    .meta-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .alert-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--loc);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+    }
+
+    .alert-box-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .alert-box-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1e293b;
+      margin: 0;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .contact-section {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .btn-wa:hover { background: var(--wa-hover); }
+
+    .btn-call {
+      background: var(--call);
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .btn-call:hover { background: var(--call-hover); }
+
+    .btn-loc {
+      background: #ffffff;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+    }
+    .btn-loc:hover { background: #fffbeb; }
+
+    .backup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .backup-actions .btn {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    /* Página principal sin ?id= */
     .home-nav {
       background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 15px 22px;
@@ -121,19 +573,14 @@
       font-weight: 900;
       color: var(--navy);
       margin: 0;
-      letter-spacing: -0.02em;
     }
 
-    .home-logo span {
-      background: linear-gradient(135deg, var(--primary), var(--coral));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .home-logo span { color: var(--primary); }
 
     .home-nav-links {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
       flex-wrap: wrap;
       font-size: 0.9rem;
       font-weight: 700;
@@ -142,61 +589,50 @@
     .home-nav-links a {
       color: var(--navy);
       text-decoration: none;
-      padding: 7px 12px;
-      border-radius: 999px;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .home-nav-links a:hover {
-      background: #fff0e3;
-      color: var(--primary);
-    }
+    .home-nav-links a:hover { color: var(--primary); }
 
     .hero-card {
-      background: linear-gradient(135deg, #ffffff 0%, #fff7ee 65%, #eef6ff 100%);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 28px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 26px;
+      gap: 24px;
       align-items: center;
       box-shadow: var(--shadow);
     }
 
     @media (max-width: 760px) {
-      .hero-card {
-        grid-template-columns: 1fr;
-        padding: 20px;
-      }
+      .hero-card { grid-template-columns: 1fr; padding: 20px; }
     }
 
     .hero-badge {
       display: inline-block;
-      background: linear-gradient(135deg, #ff6b00, #ff9248);
-      color: #ffffff;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
       font-weight: 700;
       font-size: 0.8rem;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25);
+      margin-bottom: 12px;
     }
 
     .hero-title {
-      font-size: 2.15rem;
-      line-height: 1.12;
+      font-size: 2rem;
+      line-height: 1.15;
       margin: 0 0 12px;
       color: var(--navy);
       font-weight: 900;
-      letter-spacing: -0.025em;
     }
 
     .hero-sub {
       color: var(--muted);
       font-size: 1rem;
-      line-height: 1.58;
-      margin: 0 0 20px;
+      line-height: 1.55;
+      margin: 0 0 18px;
     }
 
     .hero-actions {
@@ -206,76 +642,64 @@
     }
 
     .product-box {
-      background: #ffffff;
-      border: 2px solid #ffe0c2;
-      border-radius: 20px;
+      background: #fffaf4;
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 18px;
       text-align: center;
-      box-shadow: 0 12px 24px rgba(255, 107, 0, 0.1);
     }
 
     .product-img {
       width: 100%;
       max-height: 250px;
       object-fit: cover;
-      border-radius: 14px;
+      border-radius: 12px;
       margin-bottom: 12px;
-      background: #fff2e5;
+      background: #f1f5f9;
     }
 
     .price-tag {
-      font-size: 1.8rem;
+      font-size: 1.7rem;
       font-weight: 900;
-      background: linear-gradient(135deg, var(--primary), var(--coral));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin: 8px 0 4px;
+      color: var(--primary-hover);
+      margin: 6px 0 4px;
     }
 
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (max-width: 760px) {
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
+      .steps-grid { grid-template-columns: 1fr; }
     }
 
     .step-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .step-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(22, 43, 77, 0.1);
     }
 
     .step-num {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      background: var(--primary);
       color: #fff;
-      font-weight: 900;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 0.9rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 10px rgba(255, 107, 0, 0.25);
+      margin-bottom: 10px;
     }
 
     .home-footer {
-      background: linear-gradient(135deg, var(--navy), #234375);
-      color: #f8fafc;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 22px;
       display: flex;
@@ -284,340 +708,7 @@
       flex-wrap: wrap;
       gap: 12px;
       font-size: 0.9rem;
-      box-shadow: var(--shadow);
-    }
-
-    /* Vista rescate / activación */
-    .rescue-card {
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .pet-photo-wrap {
-      width: 100%;
-      background: #fff2e5;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .pet-photo-large {
-      width: 100%;
-      max-height: 410px;
-      min-height: 280px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .pet-photo-placeholder {
-      width: 100%;
-      height: 210px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       color: var(--muted);
-      background: linear-gradient(135deg, #fff5eb, #eef5ff);
-      font-size: 0.92rem;
-      font-weight: 600;
-      gap: 4px;
-    }
-
-    .rescue-body {
-      padding: 20px;
-    }
-
-    .pet-title {
-      font-size: 1.85rem;
-      font-weight: 900;
-      margin: 0;
-      line-height: 1.15;
-      color: var(--navy);
-      letter-spacing: -0.02em;
-    }
-
-    .pet-subtitle {
-      font-size: 0.96rem;
-      color: var(--muted);
-      margin: 6px 0 14px;
-      line-height: 1.48;
-      white-space: pre-line;
-    }
-
-    .alert-box {
-      background: linear-gradient(135deg, #fff8e6, #ffefc7);
-      border: 1px solid #ffd166;
-      border-left: 4px solid var(--loc);
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 16px;
-    }
-
-    .alert-box-title {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #9c5700;
-      margin-bottom: 4px;
-    }
-
-    .alert-box-text {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: #27272a;
-      margin: 0;
-      line-height: 1.45;
-      white-space: pre-line;
-    }
-
-    .contact-section {
-      background: linear-gradient(180deg, #fffaf4 0%, #f5f9ff 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-    }
-
-    .contact-label {
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--navy);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 0.97rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      letter-spacing: 0.01em;
-      transition: transform 0.1s ease, background 0.16s ease, box-shadow 0.16s ease, opacity 0.15s ease;
-    }
-
-    .btn-inline {
-      width: auto;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn:active {
-      transform: scale(0.99);
-    }
-
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-wa {
-      background: linear-gradient(135deg, #16a34a, #15803d);
-      color: #fff;
-      margin-bottom: 9px;
-      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
-    }
-    .btn-wa:hover { background: linear-gradient(135deg, #15803d, #166534); }
-
-    .btn-call {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      margin-bottom: 9px;
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
-    }
-    .btn-call:hover { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
-
-    .btn-loc {
-      background: #ffffff;
-      color: var(--loc-hover);
-      border: 1.5px solid #f59e0b;
-    }
-    .btn-loc:hover {
-      background: #fffbeb;
-      border-color: var(--loc-hover);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), #ff8800);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(255, 107, 0, 0.25);
-    }
-    .btn-primary:hover { background: linear-gradient(135deg, var(--primary-hover), var(--primary)); }
-
-    .btn-navy {
-      background: linear-gradient(135deg, var(--navy), #25477a);
-      color: #fff;
-      box-shadow: 0 6px 14px rgba(22, 43, 77, 0.2);
-    }
-
-    .btn-secondary {
-      background: #eef1f6;
-      color: var(--text);
-    }
-
-    .backup-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 9px;
-    }
-
-    .backup-actions .btn {
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      margin: 0;
-    }
-
-    .owner-bar {
-      background: #fff0e3;
-      border: 1px solid #ffc999;
-      border-radius: 14px;
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .owner-bar span {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--primary-hover);
-    }
-
-    .user-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #f5f7fb;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
-    }
-
-    .btn-mini {
-      width: auto;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      border-radius: 9px;
-      margin: 0;
-      box-shadow: none;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--navy);
-    }
-
-    .helper {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    input[type="text"],
-    input[type="tel"],
-    textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid #dde3ec;
-      border-radius: 11px;
-      font-size: 0.96rem;
-      font-family: inherit;
-      background: #fff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.14);
-    }
-
-    .textarea-desc {
-      min-height: 115px;
-      resize: vertical;
-    }
-
-    .textarea-notes {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    .phone-row {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 8px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .chip {
-      border: 1px solid #ffd5b0;
-      background: #fff7ef;
-      color: var(--navy);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .chip:hover {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .photo-upload-box {
-      border: 1.5px dashed #ffb57a;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      background: #fffaf4;
-    }
-
-    .photo-preview {
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      border-radius: 11px;
-      margin-top: 10px;
-      display: none;
-    }
-
-    .photo-preview.show {
-      display: block;
     }
 
     .msg {
@@ -680,7 +771,7 @@
           alt="Chapita Patitas Seguras con QR y NFC"
           class="product-img"
         />
-        <div style="font-weight: 800; color: var(--navy); font-size: 1.05rem;">Chapita Huella QR + NFC</div>
+        <div style="font-weight: 800; color: var(--navy);">Chapita Huella QR + NFC</div>
         <div class="helper">Sin pilas · Sin cuotas mensuales · Activación rápida</div>
         <div class="price-tag">$10.000</div>
         <a
@@ -698,22 +789,22 @@
     <section id="como-funciona" class="steps-grid">
       <div class="step-card">
         <div class="step-num">1</div>
-        <h3 style="margin: 0 0 6px; font-size: 1.04rem; color: var(--navy);">Activás en segundos</h3>
-        <p style="margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5;">
+        <h3 style="margin: 0 0 6px; font-size: 1.02rem; color: var(--navy);">Activás en segundos</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45;">
           Escaneás tu chapita nueva, entrás con Google y cargás foto, nombre, señas, cuidados y teléfono.
         </p>
       </div>
       <div class="step-card">
         <div class="step-num">2</div>
-        <h3 style="margin: 0 0 6px; font-size: 1.04rem; color: var(--navy);">QR + NFC en el collar</h3>
-        <p style="margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5;">
+        <h3 style="margin: 0 0 6px; font-size: 1.02rem; color: var(--navy);">QR + NFC en el collar</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45;">
           Funciona con cámara QR o acercando un celular con NFC, sin que nadie tenga que descargar apps.
         </p>
       </div>
       <div class="step-card">
         <div class="step-num">3</div>
-        <h3 style="margin: 0 0 6px; font-size: 1.04rem; color: var(--navy);">Aviso y ubicación</h3>
-        <p style="margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5;">
+        <h3 style="margin: 0 0 6px; font-size: 1.02rem; color: var(--navy);">Aviso y ubicación</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45;">
           Quien encuentre a tu mascota puede mandarte WhatsApp, llamarte o compartir su ubicación al instante.
         </p>
       </div>
@@ -727,7 +818,7 @@
 
   <!-- Flujo de chapita cuando se entra con ?id= -->
   <div id="flujoChapita" class="app hidden">
-    <div id="barraSuperior" class="card" style="padding: 14px 16px;">
+    <div id="barraSuperior" class="card" style="padding: 15px 18px;">
       <div class="topbar">
         <h1 class="brand">Patitas Seguras Salta</h1>
         <span id="badgeChapita" class="tag-pill">Cargando...</span>
@@ -739,14 +830,14 @@
     </div>
 
     <div id="vistaError" class="card hidden">
-      <h2 id="errorTitulo" style="margin:0 0 6px; font-size:1.15rem;">No disponible</h2>
+      <h2 id="errorTitulo" style="margin:0 0 6px; font-size:1.15rem;">NO DISPONIBLE</h2>
       <p id="errorTexto" style="margin:0; color: var(--muted);">Escaneá el QR o acercá tu celular al chip NFC.</p>
     </div>
 
     <!-- Vista quien encuentra la mascota -->
     <div id="vistaRescate" class="hidden">
       <div id="barraDueno" class="owner-bar hidden">
-        <span>Sesión del titular</span>
+        <span>SESIÓN DEL TITULAR</span>
         <button id="btnEditarDueno" type="button" class="btn btn-primary btn-mini">Editar datos</button>
       </div>
 
@@ -762,13 +853,26 @@
           <h2 id="rescateNombre" class="pet-title">—</h2>
           <div id="rescateRaza" class="pet-subtitle hidden"></div>
 
+          <div id="rescateGaleriaExtra" class="rescue-gallery hidden"></div>
+
+          <div id="rescateExtraMeta" class="extra-meta hidden">
+            <div id="cajaEdadTamano" class="meta-item hidden">
+              <span class="meta-label">EDAD O TAMAÑO APROXIMADO</span>
+              <span id="rescateEdadTamano"></span>
+            </div>
+            <div id="cajaSenias" class="meta-item hidden">
+              <span class="meta-label">SEÑAS O COLLAR</span>
+              <span id="rescateSenias"></span>
+            </div>
+          </div>
+
           <div id="rescateCajaNota" class="alert-box hidden">
-            <div class="alert-box-title">Datos importantes para su cuidado</div>
+            <div class="alert-box-title">DATOS IMPORTANTES PARA SU CUIDADO</div>
             <p id="rescateNota" class="alert-box-text"></p>
           </div>
 
           <div class="contact-section">
-            <span class="contact-label">Contacto de su familia</span>
+            <span class="contact-label">CONTACTO DE SU FAMILIA</span>
 
             <a id="btnWhatsapp" href="#" target="_blank" rel="noopener" class="btn btn-wa">
               Avisar por WhatsApp
@@ -792,9 +896,13 @@
     </div>
 
     <div id="vistaLogin" class="card hidden">
-      <h2 style="margin:0 0 6px; font-size:1.2rem; color: var(--navy);">Activación de chapita</h2>
-      <p style="margin:0 0 14px; color: var(--muted); font-size:0.95rem;">
-        Iniciá sesión con tu cuenta de Google para cargar la foto y los datos de tu mascota.
+      <div class="welcome-banner">
+        <h2 class="welcome-title">¡BIENVENIDO A PATITAS SEGURAS!</h2>
+        <p class="welcome-sub">Se acabó el temor a no volver a encontrar a tu mascota.</p>
+      </div>
+      <h3 style="margin:0 0 6px; font-size:1.05rem; color: var(--navy); text-transform: uppercase;">ACTIVACIÓN DE CHAPITA</h3>
+      <p style="margin:0 0 14px; color: var(--muted); font-size:0.94rem;">
+        Iniciá sesión con tu cuenta de Google para configurar el perfil de tu mascota.
       </p>
       <button id="btnGoogle" type="button" class="btn btn-primary">
         Continuar con Google
@@ -802,30 +910,44 @@
     </div>
 
     <div id="vistaFormulario" class="card hidden">
+      <div id="bienvenidaConfig" class="welcome-banner hidden">
+        <h2 class="welcome-title">¡BIENVENIDO A PATITAS SEGURAS!</h2>
+        <p class="welcome-sub">Se acabó el temor a no volver a encontrar a tu mascota.</p>
+      </div>
+
       <div class="user-bar">
         <span id="txtUsuario">—</span>
         <button id="btnSalir" type="button" class="btn btn-secondary btn-mini">Salir</button>
       </div>
 
-      <h2 id="tituloForm" style="margin:0 0 12px; font-size:1.15rem; color: var(--navy);">Datos de tu mascota</h2>
+      <h2 id="tituloForm" class="form-section-title">DATOS DE TU MASCOTA</h2>
 
       <form id="formMascota">
         <div class="form-group">
-          <label for="inputFoto">Foto de tu mascota (recomendado)</label>
+          <label for="inputFoto" class="field-label">FOTO DE TU MASCOTA</label>
           <div class="photo-upload-box">
             <input id="inputFoto" type="file" accept="image/*" style="width:100%; font-size:0.88rem;" />
-            <div class="helper">Se verá bien visible para reconocerla al instante.</div>
-            <img id="previewFoto" class="photo-preview" alt="Vista previa" />
+            <div class="helper">Foto principal para reconocerla al instante.</div>
+            <img id="previewFoto" class="photo-preview" alt="Vista previa principal" />
           </div>
         </div>
 
         <div class="form-group">
-          <label for="nombreMascota">Nombre de la mascota *</label>
+          <label for="inputFotosExtra" class="field-label">FOTOS OPCIONALES (HASTA 4 FOTOS MÁS)</label>
+          <div class="photo-upload-box">
+            <input id="inputFotosExtra" type="file" accept="image/*" multiple style="width:100%; font-size:0.88rem;" />
+            <div class="helper">Podés sumar hasta 4 fotos adicionales (manchas, cuerpo entero, collar o desde otro ángulo).</div>
+            <div id="previewFotosExtra" class="extra-photos-grid hidden"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="nombreMascota" class="field-label">NOMBRE DE LA MASCOTA *</label>
           <input id="nombreMascota" type="text" required placeholder="Ej: Paco" />
         </div>
 
         <div class="form-group">
-          <label for="raza">Raza o descripción física</label>
+          <label for="raza" class="field-label">RAZA O DESCRIPCIÓN FÍSICA</label>
           <textarea
             id="raza"
             class="textarea-desc"
@@ -835,26 +957,41 @@
         </div>
 
         <div class="form-group">
-          <label>Teléfono / WhatsApp principal (sin 0 y sin 15) *</label>
-          <div class="phone-row">
-            <input id="areaCode" type="tel" inputmode="numeric" required placeholder="387" value="387" />
-            <input id="phoneNumber" type="tel" inputmode="numeric" required placeholder="5123456 (sin 15)" />
-          </div>
-          <div class="helper">Ej: Característica <strong>387</strong> y número <strong>5123456</strong>.</div>
+          <label for="edadTamano" class="field-label">EDAD O TAMAÑO APROXIMADO</label>
+          <input id="edadTamano" type="text" placeholder="Ej: Adulto mediano, unos 4 años / Cachorro chico" />
         </div>
 
         <div class="form-group">
-          <label>Teléfono alternativo / respaldo (opcional)</label>
-          <div class="phone-row">
-            <input id="areaCodeAlt" type="tel" inputmode="numeric" placeholder="387" />
-            <input id="phoneNumberAlt" type="tel" inputmode="numeric" placeholder="Otro número (sin 15)" />
-          </div>
-          <div class="helper">Por si el número principal no atiende en el momento.</div>
+          <label for="senias" class="field-label">SEÑAS O COLLAR</label>
+          <input id="senias" type="text" placeholder="Ej: Collar rojo, mancha blanca en el pecho" />
         </div>
 
         <div class="form-group">
-          <label for="nota">Características y cuidados importantes</label>
-          <div class="chips">
+          <label for="telefonoUnico" class="field-label">TELÉFONO / WHATSAPP *</label>
+          <input
+            id="telefonoUnico"
+            type="tel"
+            inputmode="tel"
+            required
+            placeholder="Ej: 3875123456"
+          />
+          <div class="helper">Ingresá característica y número en un solo espacio (sin 0 y sin 15, ej: 3875123456).</div>
+        </div>
+
+        <div class="form-group">
+          <label for="telefonoAltUnico" class="field-label">TELÉFONO ALTERNATIVO / RESPALDO</label>
+          <input
+            id="telefonoAltUnico"
+            type="tel"
+            inputmode="tel"
+            placeholder="Ej: 3874987654"
+          />
+          <div class="helper">Opcional: otro número por si el principal no atiende en el momento.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="nota" class="field-label">CARACTERÍSTICAS Y CUIDADOS IMPORTANTES</label>
+          <div class="chips" id="chipsContainer">
             <button type="button" class="chip" data-chip="Es amigable.">Es amigable</button>
             <button type="button" class="chip" data-chip="Asustadizo/a.">Asustadizo/a</button>
             <button type="button" class="chip" data-chip="Toma medicación.">Toma medicación</button>
@@ -863,6 +1000,7 @@
             <button type="button" class="chip" data-chip="Se lleva bien con gatos.">Se lleva bien con gatos</button>
             <button type="button" class="chip" data-chip="Trato calmo / paciente.">Trato calmo / paciente</button>
             <button type="button" class="chip" data-chip="Castrado/a.">Castrado/a</button>
+            <button type="button" class="chip" data-chip="Chipeado / con carnet.">Chipeado / con carnet</button>
             <button type="button" class="chip" data-chip="Se escapa fácil.">Se escapa fácil</button>
           </div>
           <textarea
@@ -870,14 +1008,15 @@
             class="textarea-notes"
             placeholder="Tocá los botones de arriba o escribí acá remedios, horarios, miedos o cómo acercarse..."
           ></textarea>
+          <div class="helper">Cada característica predeterminada se marca una sola vez y queda en gris.</div>
         </div>
 
         <button id="btnGuardar" type="submit" class="btn btn-primary">
-          Guardar y activar
+          GUARDAR Y ACTIVAR
         </button>
 
         <button id="btnCancelarEdicion" type="button" class="btn btn-secondary hidden" style="margin-top:8px;">
-          Cancelar edición
+          CANCELAR EDICIÓN
         </button>
       </form>
     </div>
@@ -931,12 +1070,14 @@
     const vistaRescate = document.getElementById("vistaRescate");
     const vistaLogin = document.getElementById("vistaLogin");
     const vistaFormulario = document.getElementById("vistaFormulario");
+    const bienvenidaConfig = document.getElementById("bienvenidaConfig");
     const msg = document.getElementById("msg");
 
     let usuarioActual = null;
     let datosActuales = null;
     let modoEdicion = false;
     let fotoBase64Actual = "";
+    let fotosExtraActual = [];
 
     function ocultarVistas() {
       [vistaCargando, vistaError, vistaRescate, vistaLogin, vistaFormulario].forEach((v) =>
@@ -954,14 +1095,21 @@
       msg.textContent = "";
     }
 
-    function normalizarTelefonoArgentina(areaRaw, numRaw) {
-      let area = (areaRaw || "").replace(/\D+/g, "").replace(/^0+/, "");
-      let num = (numRaw || "").replace(/\D+/g, "");
-      if (num.startsWith("15") && num.length >= 8) {
-        num = num.slice(2);
+    function normalizarTelefonoSimple(raw) {
+      let digits = (raw || "").replace(/\D+/g, "");
+      digits = digits.replace(/^0+/, "");
+      if (digits.startsWith("549") && digits.length > 10) {
+        digits = digits.slice(3);
+      } else if (digits.startsWith("54") && digits.length > 10) {
+        digits = digits.slice(2);
       }
-      const completo = `${area}${num}`;
-      return { area, num, completo };
+      if (digits.length >= 10) {
+        const match15 = digits.match(/^(\d{2,4})15(\d{6,8})$/);
+        if (match15) {
+          digits = `${match15[1]}${match15[2]}`;
+        }
+      }
+      return digits;
     }
 
     function armarLinkWhatsapp(telefonoLimpio, textoMensaje) {
@@ -970,7 +1118,7 @@
       return `https://wa.me/${waNum}?text=${encodeURIComponent(textoMensaje)}`;
     }
 
-    function comprimirImagen(file, maxWidth = 850, quality = 0.78) {
+    function comprimirImagen(file, maxWidth = 640, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -997,6 +1145,49 @@
       });
     }
 
+    function sincronizarEstadoChips() {
+      const notaVal = document.getElementById("nota").value || "";
+      document.querySelectorAll("#chipsContainer .chip").forEach((chip) => {
+        const textoChip = chip.getAttribute("data-chip");
+        if (notaVal.includes(textoChip)) {
+          chip.classList.add("selected");
+        } else {
+          chip.classList.remove("selected");
+        }
+      });
+    }
+
+    function renderFotosExtraPreview() {
+      const cont = document.getElementById("previewFotosExtra");
+      cont.innerHTML = "";
+      if (!fotosExtraActual.length) {
+        cont.classList.add("hidden");
+        return;
+      }
+      cont.classList.remove("hidden");
+      fotosExtraActual.forEach((src, idx) => {
+        const card = document.createElement("div");
+        card.className = "extra-photo-card";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Foto opcional ${idx + 1}`;
+
+        const btnQuit = document.createElement("button");
+        btnQuit.type = "button";
+        btnQuit.className = "btn-remove-photo";
+        btnQuit.textContent = "Quitar";
+        btnQuit.addEventListener("click", () => {
+          fotosExtraActual.splice(idx, 1);
+          renderFotosExtraPreview();
+        });
+
+        card.appendChild(img);
+        card.appendChild(btnQuit);
+        cont.appendChild(card);
+      });
+    }
+
     async function registrarEscaneoSilencioso(id) {
       if (!id) return;
       const key = `ps_scan_${id}`;
@@ -1016,8 +1207,8 @@
       ocultarVistas();
       barraSuperior.classList.add("hidden");
 
-      const nombre = data.nombreMascota || "Mascota";
-      document.getElementById("rescateNombre").textContent = nombre;
+      const nombreMascota = (data.nombreMascota || "Mascota").trim();
+      document.getElementById("rescateNombre").textContent = nombreMascota;
 
       const razaEl = document.getElementById("rescateRaza");
       if (data.raza && data.raza.trim()) {
@@ -1039,6 +1230,46 @@
         sinFotoEl.classList.remove("hidden");
       }
 
+      const galeriaEl = document.getElementById("rescateGaleriaExtra");
+      galeriaEl.innerHTML = "";
+      const extras = Array.isArray(data.fotosExtra) ? data.fotosExtra.filter((f) => f && f.startsWith("data:image")) : [];
+      if (extras.length) {
+        extras.slice(0, 4).forEach((src, i) => {
+          const im = document.createElement("img");
+          im.src = src;
+          im.alt = `Foto adicional ${i + 1} de ${nombreMascota}`;
+          galeriaEl.appendChild(im);
+        });
+        galeriaEl.classList.remove("hidden");
+      } else {
+        galeriaEl.classList.add("hidden");
+      }
+
+      const cajaEdadTamano = document.getElementById("cajaEdadTamano");
+      const edadTamanoVal = (data.edadTamano || "").trim();
+      if (edadTamanoVal) {
+        document.getElementById("rescateEdadTamano").textContent = edadTamanoVal;
+        cajaEdadTamano.classList.remove("hidden");
+      } else {
+        cajaEdadTamano.classList.add("hidden");
+      }
+
+      const cajaSenias = document.getElementById("cajaSenias");
+      const seniasVal = (data.senias || "").trim();
+      if (seniasVal) {
+        document.getElementById("rescateSenias").textContent = seniasVal;
+        cajaSenias.classList.remove("hidden");
+      } else {
+        cajaSenias.classList.add("hidden");
+      }
+
+      const extraMetaEl = document.getElementById("rescateExtraMeta");
+      if (edadTamanoVal || seniasVal) {
+        extraMetaEl.classList.remove("hidden");
+      } else {
+        extraMetaEl.classList.add("hidden");
+      }
+
       const cajaNota = document.getElementById("rescateCajaNota");
       if (data.nota && data.nota.trim()) {
         document.getElementById("rescateNota").textContent = data.nota.trim();
@@ -1048,7 +1279,7 @@
       }
 
       const telLimpio = (data.telefono || "").replace(/\D+/g, "");
-      const mensajeBase = `Encontré a "${nombre}", ¿puedes comunicarte conmigo por favor?`;
+      const mensajeBase = `Encontré a "${nombreMascota}", ¿puedes comunicarte conmigo por favor?`;
       document.getElementById("btnWhatsapp").href = armarLinkWhatsapp(telLimpio, mensajeBase);
       document.getElementById("btnLlamar").href = telLimpio ? `tel:${telLimpio}` : "#";
 
@@ -1064,7 +1295,7 @@
           (pos) => {
             const { latitude, longitude } = pos.coords;
             const mapsUrl = `https://maps.google.com/?q=${latitude},${longitude}`;
-            const msgLoc = `${mensajeBase} Mi ubicación actual: ${mapsUrl}`;
+            const msgLoc = `${mensajeBase} Esta es mi ubicación actual: ${mapsUrl}`;
             btnLoc.disabled = false;
             btnLoc.textContent = "Enviar mi ubicación por WhatsApp";
             window.open(armarLinkWhatsapp(telLimpio, msgLoc), "_blank", "noopener");
@@ -1072,7 +1303,7 @@
           () => {
             btnLoc.disabled = false;
             btnLoc.textContent = "Enviar mi ubicación por WhatsApp";
-            alert("No pudimos obtener tu ubicación automática. Se abrirá WhatsApp para que la envíes desde el adjunto.");
+            alert("No se pudo obtener la ubicación automática. Se abrirá WhatsApp para compartirla manualmente.");
             window.open(armarLinkWhatsapp(telLimpio, mensajeBase), "_blank", "noopener");
           },
           { enableHighAccuracy: true, timeout: 8000 }
@@ -1105,23 +1336,31 @@
       barraSuperior.classList.remove("hidden");
       modoEdicion = esEdicion;
       document.getElementById("txtUsuario").textContent = usuarioActual?.email || "Sesión iniciada";
-      document.getElementById("tituloForm").textContent = esEdicion
-        ? `Editar datos de ${datosActuales?.nombreMascota || "tu mascota"}`
-        : "Datos de tu mascota";
-      document.getElementById("btnGuardar").textContent = esEdicion
-        ? "Guardar cambios"
-        : "Guardar y activar";
 
-      const btnCancelar = document.getElementById("btnCancelarEdicion");
-      if (esEdicion) {
-        btnCancelar.classList.remove("hidden");
+      if (!esEdicion) {
+        bienvenidaConfig.classList.remove("hidden");
+        document.getElementById("tituloForm").textContent = "DATOS DE TU MASCOTA";
+        document.getElementById("btnGuardar").textContent = "GUARDAR Y ACTIVAR";
+        document.getElementById("btnCancelarEdicion").classList.add("hidden");
+        fotosExtraActual = [];
+        renderFotosExtraPreview();
+        sincronizarEstadoChips();
+      } else {
+        bienvenidaConfig.classList.add("hidden");
+        document.getElementById("tituloForm").textContent = `EDITAR DATOS DE ${(datosActuales?.nombreMascota || "TU MASCOTA").toUpperCase()}`;
+        document.getElementById("btnGuardar").textContent = "GUARDAR CAMBIOS";
+        document.getElementById("btnCancelarEdicion").classList.remove("hidden");
+
         document.getElementById("nombreMascota").value = datosActuales.nombreMascota || "";
         document.getElementById("raza").value = datosActuales.raza || "";
-        document.getElementById("areaCode").value = datosActuales.areaCode || "387";
-        document.getElementById("phoneNumber").value = datosActuales.phoneNumber || "";
-        document.getElementById("areaCodeAlt").value = datosActuales.areaCodeAlt || "";
-        document.getElementById("phoneNumberAlt").value = datosActuales.phoneNumberAlt || "";
+        document.getElementById("edadTamano").value = datosActuales.edadTamano || "";
+        document.getElementById("senias").value = datosActuales.senias || "";
+        document.getElementById("telefonoUnico").value =
+          datosActuales.telefono || `${datosActuales.areaCode || ""}${datosActuales.phoneNumber || ""}`;
+        document.getElementById("telefonoAltUnico").value =
+          datosActuales.telefonoAlt || `${datosActuales.areaCodeAlt || ""}${datosActuales.phoneNumberAlt || ""}`;
         document.getElementById("nota").value = datosActuales.nota || "";
+
         fotoBase64Actual = datosActuales.foto || "";
         const prev = document.getElementById("previewFoto");
         if (fotoBase64Actual) {
@@ -1130,8 +1369,12 @@
         } else {
           prev.classList.remove("show");
         }
-      } else {
-        btnCancelar.classList.add("hidden");
+
+        fotosExtraActual = Array.isArray(datosActuales.fotosExtra)
+          ? datosActuales.fotosExtra.slice(0, 4)
+          : [];
+        renderFotosExtraPreview();
+        sincronizarEstadoChips();
       }
 
       vistaFormulario.classList.remove("hidden");
@@ -1148,14 +1391,23 @@
       flujoChapita.classList.remove("hidden");
       barraSuperior.classList.remove("hidden");
 
+      const avisoLento = setTimeout(() => {
+        const pCargando = vistaCargando.querySelector("p");
+        if (pCargando && !vistaCargando.classList.contains("hidden")) {
+          pCargando.textContent = `Está tardando más de lo normal al consultar "${chapitaId}". Revisá tu conexión o probá recargar.`;
+        }
+      }, 5000);
+
       try {
         const invSnap = await getDoc(doc(db, "chapitasInventario", chapitaId));
+        clearTimeout(avisoLento);
+
         if (!invSnap.exists()) {
           badgeChapita.textContent = "No encontrada";
           badgeChapita.className = "tag-pill error";
           ocultarVistas();
-          document.getElementById("errorTitulo").textContent = "Código no registrado";
-          document.getElementById("errorTexto").textContent = "Este código no figura en el sistema.";
+          document.getElementById("errorTitulo").textContent = "CÓDIGO NO REGISTRADO";
+          document.getElementById("errorTexto").textContent = `El código "${chapitaId}" no existe en el sistema.`;
           vistaError.classList.remove("hidden");
           return;
         }
@@ -1177,11 +1429,12 @@
           vistaLogin.classList.remove("hidden");
         }
       } catch (e) {
+        clearTimeout(avisoLento);
         console.error(e);
         badgeChapita.textContent = "Error";
         badgeChapita.className = "tag-pill error";
         ocultarVistas();
-        document.getElementById("errorTitulo").textContent = "No se pudo cargar";
+        document.getElementById("errorTitulo").textContent = "NO SE PUDO CARGAR";
         document.getElementById("errorTexto").textContent = "Revisá tu conexión e intentá nuevamente.";
         vistaError.classList.remove("hidden");
       }
@@ -1210,26 +1463,60 @@
       if (datosActuales) mostrarVistaRescate(datosActuales);
     });
 
-    document.querySelectorAll(".chip").forEach((chip) => {
+    document.querySelectorAll("#chipsContainer .chip").forEach((chip) => {
       chip.addEventListener("click", () => {
+        if (chip.classList.contains("selected")) return;
         const notaEl = document.getElementById("nota");
         const textoChip = chip.getAttribute("data-chip");
-        notaEl.value = notaEl.value.trim()
-          ? `${notaEl.value.trim()} ${textoChip}`
-          : textoChip;
+        const actual = notaEl.value.trim();
+        if (!actual.includes(textoChip)) {
+          notaEl.value = actual ? `${actual} ${textoChip}` : textoChip;
+        }
+        chip.classList.add("selected");
       });
     });
+
+    document.getElementById("nota").addEventListener("input", sincronizarEstadoChips);
 
     document.getElementById("inputFoto").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        fotoBase64Actual = await comprimirImagen(file, 850, 0.78);
+        fotoBase64Actual = await comprimirImagen(file, 720, 0.74);
         const prev = document.getElementById("previewFoto");
         prev.src = fotoBase64Actual;
         prev.classList.add("show");
       } catch (err) {
-        mostrarMsg("No se pudo procesar la foto. Probá con otra imagen.", "err");
+        mostrarMsg("No se pudo procesar la foto principal. Probá con otra imagen.", "err");
+      }
+    });
+
+    document.getElementById("inputFotosExtra").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const cupoDisponible = 4 - fotosExtraActual.length;
+      if (cupoDisponible <= 0) {
+        mostrarMsg("Ya cargaste el máximo de 4 fotos opcionales. Quitá alguna para agregar otra.", "err");
+        e.target.value = "";
+        return;
+      }
+
+      const seleccion = files.slice(0, cupoDisponible);
+      if (files.length > cupoDisponible) {
+        mostrarMsg(`Solo se agregaron ${cupoDisponible} foto(s) porque el máximo opcional es 4.`, "ok");
+      }
+
+      try {
+        for (const f of seleccion) {
+          const comprimida = await comprimirImagen(f, 560, 0.68);
+          fotosExtraActual.push(comprimida);
+        }
+        renderFotosExtraPreview();
+      } catch (err) {
+        mostrarMsg("No se pudo procesar alguna de las fotos opcionales.", "err");
+      } finally {
+        e.target.value = "";
       }
     });
 
@@ -1255,41 +1542,33 @@
       limpiarMsg();
       if (!usuarioActual || !chapitaId) return;
 
-      const principal = normalizarTelefonoArgentina(
-        document.getElementById("areaCode").value,
-        document.getElementById("phoneNumber").value
-      );
-
-      if (principal.completo.length < 8) {
-        mostrarMsg("Revisá la característica y el número de teléfono principal.", "err");
+      const telPrincipal = normalizarTelefonoSimple(document.getElementById("telefonoUnico").value);
+      if (telPrincipal.length < 8) {
+        mostrarMsg("Revisá el teléfono / WhatsApp (ingresá característica y número, ej: 3875123456).", "err");
         return;
       }
 
-      const alt = normalizarTelefonoArgentina(
-        document.getElementById("areaCodeAlt").value,
-        document.getElementById("phoneNumberAlt").value
-      );
+      const telAlt = normalizarTelefonoSimple(document.getElementById("telefonoAltUnico").value);
 
       const eraEdicion = modoEdicion;
       const btn = document.getElementById("btnGuardar");
       btn.disabled = true;
-      btn.textContent = "Guardando...";
+      btn.textContent = "GUARDANDO...";
 
-      const nombreMascotaVal = document.getElementById("nombreMascota").value.trim();
+      const nombreLimpio = document.getElementById("nombreMascota").value.trim();
 
       const payload = {
         status: "activada",
         estado: "activada",
-        nombreMascota: nombreMascotaVal,
+        nombreMascota: nombreLimpio,
         raza: document.getElementById("raza").value.trim(),
-        areaCode: principal.area,
-        phoneNumber: principal.num,
-        telefono: principal.completo,
-        areaCodeAlt: alt.num ? alt.area : "",
-        phoneNumberAlt: alt.num ? alt.num : "",
-        telefonoAlt: alt.num ? alt.completo : "",
+        edadTamano: document.getElementById("edadTamano").value.trim(),
+        senias: document.getElementById("senias").value.trim(),
+        telefono: telPrincipal,
+        telefonoAlt: telAlt || "",
         nota: document.getElementById("nota").value.trim(),
         foto: fotoBase64Actual || "",
+        fotosExtra: fotosExtraActual.slice(0, 4),
         duenoUid: datosActuales?.duenoUid || usuarioActual.uid,
         duenoEmail: datosActuales?.duenoEmail || usuarioActual.email || "",
         actualizadaEn: serverTimestamp()
@@ -1306,16 +1585,16 @@
         mostrarVistaRescate(datosActuales);
         mostrarMsg(
           eraEdicion
-            ? "¡Datos actualizados!"
-            : `¡Listo! Activaste la chapita para ${nombreMascotaVal}.`,
+            ? `¡Listo! Se actualizaron los datos de ${nombreLimpio}.`
+            : `¡Listo! Activaste la chapita para ${nombreLimpio}.`,
           "ok"
         );
       } catch (err) {
         console.error(err);
-        mostrarMsg("No se pudo guardar. Revisá tu conexión o permisos.", "err");
+        mostrarMsg("No se pudo guardar. Revisá tu conexión o el tamaño de las fotos.", "err");
       } finally {
         btn.disabled = false;
-        btn.textContent = eraEdicion ? "Guardar cambios" : "Guardar y activar";
+        btn.textContent = eraEdicion ? "GUARDAR CAMBIOS" : "GUARDAR Y ACTIVAR";
       }
     });
 
