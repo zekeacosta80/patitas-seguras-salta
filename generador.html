@@ -689,7 +689,7 @@
 
     <!-- Sector 4: Exportar PDF -->
     <div class="panel panel-pdf">
-      <h2>4. Exportar PDF para corte (QR 16×16 mm + marco de corte 21×21 mm)</h2>
+      <h2>4. Exportar PDF para corte (QR 15 mm netos + numeración abajo)</h2>
       <div class="grid-controls">
         <div>
           <label for="pdfDesde">Desde QR #</label>
@@ -700,7 +700,7 @@
           <input id="pdfHasta" type="number" min="1" value="20" placeholder="Ej: 20" />
         </div>
         <div>
-          <button id="btnExportarPdf" class="btn-pdf" type="button" style="width:100%;">Generar PDF para corte</button>
+          <button id="btnExportarPdf" class="btn-pdf" type="button" style="width:100%;">Generar PDF (15 mm)</button>
         </div>
       </div>
       <div id="msgPdf" class="msg"></div>
@@ -1727,6 +1727,7 @@
         setMsg(msgAsig, `Listo: ${targets.length} chapitas (#${desde} al #${hasta}) asignadas a "${destino}".`, "ok");
         await cargarInventario();
       } catch (e) {
+        console.error(e);
         setMsg(msgAsig, `Error al asignar rango: ${e.message || e}`, "err");
       } finally {
         btnAsignar.disabled = false;
@@ -1778,6 +1779,7 @@
         setMsg(msgAsig, `Listo: se quitó el destino de ${targets.length} chapitas (#${desde} al #${hasta}).`, "ok");
         await cargarInventario();
       } catch (e) {
+        console.error(e);
         setMsg(msgAsig, `Error al quitar rango: ${e.message || e}`, "err");
       } finally {
         btnAsignar.disabled = false;
@@ -1910,7 +1912,7 @@
       }
 
       btnExportarPdf.disabled = true;
-      setMsg(msgPdf, `Generando PDF 16mm con guías de corte del #${desde} al #${hasta}...`);
+      setMsg(msgPdf, `Generando PDF con QR de 15 mm netos del #${desde} al #${hasta}...`);
 
       try {
         const { jsPDF } = window.jspdf;
@@ -1922,8 +1924,9 @@
         const marginTop = 20;
         const marginBottom = 15;
 
-        const qrSize = 16;
-        const cutBoxSize = 21;
+        // QR de 15 mm x 15 mm netos + numeración justo debajo
+        const qrSize = 15;
+        const cutBoxSize = 20;
         const gapX = 3;
         const gapY = 3;
 
@@ -1936,7 +1939,7 @@
           docPdf.setFontSize(10);
           docPdf.setTextColor(30, 30, 30);
           docPdf.text(
-            `Patitas Seguras Salta — QR 16x16mm (corte 21x21mm) · #${desde} al #${hasta} · Imprimir al 100%`,
+            `Patitas Seguras Salta — QR 15 mm netos · #${desde} al #${hasta} · Imprimir al 100%`,
             marginX,
             12
           );
@@ -1957,31 +1960,34 @@
           const boxX = marginX + col * (cutBoxSize + gapX);
           const boxY = marginTop + row * (cutBoxSize + gapY);
 
+          // Línea guía gris finita de corte
           docPdf.setDrawColor(190, 190, 190);
           docPdf.setLineWidth(0.15);
           docPdf.rect(boxX, boxY, cutBoxSize, cutBoxSize);
 
+          // QR de 15 mm x 15 mm netos
           const qrX = boxX + (cutBoxSize - qrSize) / 2;
-          const qrY = boxY + 1.2;
+          const qrY = boxY + 1.0;
 
           const qrDataUrl = obtenerDataUrlLimpioQr(`qr-${item.id}`);
           if (qrDataUrl) {
             docPdf.addImage(qrDataUrl, "PNG", qrX, qrY, qrSize, qrSize);
           }
 
+          // Numeración justo debajo del QR de 15 mm
           const numStr = padNum(item.numeroInterno);
           docPdf.setFont("helvetica", "normal");
           docPdf.setFontSize(5.5);
           docPdf.setTextColor(90, 90, 90);
-          docPdf.text(`#${numStr}`, boxX + cutBoxSize / 2, boxY + cutBoxSize - 1.1, { align: "center" });
+          docPdf.text(`#${numStr}`, boxX + cutBoxSize / 2, qrY + qrSize + 2.4, { align: "center" });
         });
 
-        const nombreArchivo = `qr-16mm-corte-${padNum(desde)}-al-${padNum(hasta)}.pdf`;
+        const nombreArchivo = `qr-15mm-${padNum(desde)}-al-${padNum(hasta)}.pdf`;
         docPdf.save(nombreArchivo);
-        registrarCambio("Exportación PDF", `PDF ${nombreArchivo} con ${targets.length} QR de 16×16 mm.`);
+        registrarCambio("Exportación PDF", `PDF ${nombreArchivo} con ${targets.length} QR de 15 mm netos.`);
         setMsg(
           msgPdf,
-          `Listo: se descargó ${nombreArchivo} (${targets.length} QR de 16x16mm con marco de corte de 21x21mm).`,
+          `Listo: se descargó ${nombreArchivo} (${targets.length} QR de 15 mm netos con numeración abajo).`,
           "ok"
         );
       } catch (e) {
