@@ -6,8 +6,8 @@
   <title>Patitas Seguras Salta | Chapitas QR + NFC</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --bg-grad: radial-gradient(circle at 10% 0%, #fff0e2 0%, #f6f8fb 48%, #e9f1ff 100%);
+      --bg: #f4f6fa;
+      --bg-grad: radial-gradient(circle at 12% 0%, #fff1e6 0%, #f4f6fa 52%, #e8f0fe 100%);
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -17,25 +17,28 @@
       --navy: #162b4d;
       --wa: #16a34a;
       --wa-hover: #15803d;
+      --wa-shadow: 0 10px 22px -6px rgba(22, 163, 74, 0.38);
       --call: #2563eb;
       --call-hover: #1d4ed8;
+      --call-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.34);
       --loc: #d97706;
+      --loc-shadow: 0 8px 18px -6px rgba(217, 119, 6, 0.24);
       --border: #e2e8f0;
-      --radius: 20px;
-      --shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+      --shadow-card: 0 18px 40px -12px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-soft: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
 
-      /* Paleta por sector de datos */
       --sec-photo-bg: #fff7ed;
       --sec-photo-border: #fed7aa;
       --sec-photo-accent: #c2410c;
 
-      --sec-pet-bg: #eff6ff;
-      --sec-pet-border: #bfdbfe;
-      --sec-pet-accent: #1d4ed8;
+      --sec-pet-bg: #f8fafc;
+      --sec-pet-border: #e2e8f0;
+      --sec-pet-accent: #1e3a8a;
 
-      --sec-contact-bg: #ecfdf5;
-      --sec-contact-border: #a7f3d0;
-      --sec-contact-accent: #047857;
+      --sec-contact-bg: #f8fafc;
+      --sec-contact-border: #e2e8f0;
+      --sec-contact-accent: #0f172a;
 
       --sec-care-bg: #fffbeb;
       --sec-care-border: #fde68a;
@@ -62,7 +65,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      padding-bottom: 32px;
+      padding-bottom: 34px;
     }
 
     .home-wrap {
@@ -79,7 +82,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-card);
     }
 
     .topbar {
@@ -109,9 +112,9 @@
     }
 
     .tag-pill.virgin {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: #fde68a;
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
     }
 
     .tag-pill.error {
@@ -156,7 +159,6 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Bloques diferenciados por sector */
     .sector-box {
       border-radius: 18px;
       padding: 16px;
@@ -174,45 +176,20 @@
       border-bottom: 1px solid rgba(15, 23, 42, 0.08);
     }
 
-    .sector-photo {
-      background: var(--sec-photo-bg);
-      border-color: var(--sec-photo-border);
-    }
-    .sector-photo .sector-header {
-      color: var(--sec-photo-accent);
-    }
+    .sector-photo { background: var(--sec-photo-bg); border-color: var(--sec-photo-border); }
+    .sector-photo .sector-header { color: var(--sec-photo-accent); }
 
-    .sector-pet {
-      background: var(--sec-pet-bg);
-      border-color: var(--sec-pet-border);
-    }
-    .sector-pet .sector-header {
-      color: var(--sec-pet-accent);
-    }
+    .sector-pet { background: #eff6ff; border-color: #bfdbfe; }
+    .sector-pet .sector-header { color: #1d4ed8; }
 
-    .sector-contact {
-      background: var(--sec-contact-bg);
-      border-color: var(--sec-contact-border);
-    }
-    .sector-contact .sector-header {
-      color: var(--sec-contact-accent);
-    }
+    .sector-contact { background: #ecfdf5; border-color: #a7f3d0; }
+    .sector-contact .sector-header { color: #047857; }
 
-    .sector-care {
-      background: var(--sec-care-bg);
-      border-color: var(--sec-care-border);
-    }
-    .sector-care .sector-header {
-      color: var(--sec-care-accent);
-    }
+    .sector-care { background: var(--sec-care-bg); border-color: var(--sec-care-border); }
+    .sector-care .sector-header { color: var(--sec-care-accent); }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group:last-child {
-      margin-bottom: 0;
-    }
+    .form-group { margin-bottom: 14px; }
+    .form-group:last-child { margin-bottom: 0; }
 
     .field-label {
       display: block;
@@ -237,7 +214,7 @@
       width: 100%;
       padding: 12px 14px;
       border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 0.96rem;
       font-family: inherit;
       background: #ffffff;
@@ -245,64 +222,33 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    input:focus,
-    textarea:focus {
+    input:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.14);
     }
 
-    .sector-pet input:focus,
-    .sector-pet textarea:focus {
-      border-color: var(--sec-pet-accent);
-      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14);
-    }
-
-    .sector-contact input:focus {
-      border-color: var(--sec-contact-accent);
-      box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.14);
-    }
-
-    .sector-care textarea:focus {
-      border-color: var(--sec-care-accent);
-      box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.14);
-    }
-
-    .textarea-desc {
-      min-height: 115px;
-      resize: vertical;
-    }
-
-    .textarea-notes {
-      min-height: 92px;
-      resize: vertical;
-    }
+    .textarea-desc { min-height: 115px; resize: vertical; }
+    .textarea-notes { min-height: 92px; resize: vertical; }
 
     .photo-upload-box {
       border: 1.5px dashed rgba(194, 65, 12, 0.35);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       text-align: center;
       background: #ffffff;
-      transition: border-color 0.15s ease;
-    }
-
-    .photo-upload-box:hover {
-      border-color: var(--primary);
     }
 
     .photo-preview {
       width: 100%;
       max-height: 230px;
       object-fit: cover;
-      border-radius: 12px;
+      border-radius: 14px;
       margin-top: 12px;
       display: none;
     }
 
-    .photo-preview.show {
-      display: block;
-    }
+    .photo-preview.show { display: block; }
 
     .extra-photos-grid {
       display: grid;
@@ -313,7 +259,7 @@
 
     .extra-photo-card {
       position: relative;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #fff;
@@ -333,11 +279,11 @@
       right: 6px;
       border: 0;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 9px;
       cursor: pointer;
     }
 
@@ -372,28 +318,30 @@
       cursor: default;
     }
 
+    /* Botones modernos */
     .btn {
       width: 100%;
       border: 0;
-      border-radius: 13px;
-      padding: 13px 16px;
-      font-size: 0.96rem;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       text-decoration: none;
-      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      letter-spacing: -0.005em;
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease, opacity 0.15s ease;
     }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .btn:active:not(:disabled) {
-      transform: scale(0.99);
+      transform: translateY(0) scale(0.985);
     }
 
     .btn:disabled {
@@ -401,10 +349,17 @@
       cursor: not-allowed;
     }
 
+    .btn-icon {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), #fb923c);
       color: #ffffff;
-      box-shadow: 0 8px 18px -4px rgba(249, 115, 22, 0.35);
+      box-shadow: 0 10px 20px -6px rgba(249, 115, 22, 0.42);
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -414,6 +369,7 @@
     .btn-navy {
       background: linear-gradient(135deg, var(--navy), #26487e);
       color: #ffffff;
+      box-shadow: var(--shadow-soft);
     }
 
     .btn-secondary {
@@ -421,15 +377,13 @@
       color: var(--text);
     }
 
-    .btn-inline {
-      width: auto;
-    }
+    .btn-inline { width: auto; }
 
     .btn-mini {
       width: auto;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      border-radius: 9px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      border-radius: 11px;
       margin: 0;
       box-shadow: none;
     }
@@ -441,122 +395,204 @@
       gap: 8px;
       background: #f1f5f9;
       padding: 10px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 0.85rem;
       margin-bottom: 14px;
     }
 
     .owner-bar {
-      background: var(--primary-soft);
-      border: 1px solid #fed7aa;
-      border-radius: 14px;
-      padding: 12px 14px;
+      background: #ffffff;
+      border: 1.5px solid #fed7aa;
+      border-radius: 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
+      box-shadow: var(--shadow-soft);
     }
 
     .owner-bar span {
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       color: var(--primary-hover);
+      letter-spacing: 0.02em;
     }
 
-    /* Vista rescate */
+    /* =========================================
+       VISTA MODERNA QUIEN ENCUENTRA LA MASCOTA
+       ========================================= */
     .rescue-card {
       padding: 0;
       overflow: hidden;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      background: #ffffff;
+      box-shadow: var(--shadow-card);
+    }
+
+    .rescue-media {
+      padding: 12px 12px 0;
+      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 100%);
     }
 
     .pet-photo-wrap {
       width: 100%;
       background: #f1f5f9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 18px;
       overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      position: relative;
     }
 
     .pet-photo-large {
       width: 100%;
-      max-height: 410px;
-      min-height: 270px;
+      height: 360px;
+      max-height: 430px;
       object-fit: cover;
       display: block;
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    @media (max-width: 420px) {
+      .pet-photo-large {
+        height: 315px;
+      }
     }
 
     .pet-photo-placeholder {
       width: 100%;
-      height: 210px;
+      height: 240px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       color: var(--muted);
-      font-size: 0.92rem;
+      background: #f8fafc;
+      font-size: 0.94rem;
       font-weight: 600;
     }
 
-    .rescue-gallery {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    /* Tira de fotos secundarias más chicas al lado / debajo */
+    .thumb-strip {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 14px;
-      background: var(--sec-photo-bg);
-      border: 1px solid var(--sec-photo-border);
-      border-radius: 14px;
-      padding: 8px;
+      margin-top: 10px;
+      padding: 2px;
+      overflow-x: auto;
+      scrollbar-width: thin;
     }
 
-    .rescue-gallery img {
+    .thumb-btn {
+      position: relative;
+      flex: 0 0 68px;
+      width: 68px;
+      height: 68px;
+      padding: 0;
+      border-radius: 13px;
+      border: 2px solid transparent;
+      overflow: hidden;
+      background: #e2e8f0;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      opacity: 0.78;
+    }
+
+    .thumb-btn:hover {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--primary);
+      opacity: 1;
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.28);
+    }
+
+    .thumb-btn img {
       width: 100%;
-      height: 130px;
+      height: 100%;
       object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .thumb-hint {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: auto;
+      padding-right: 4px;
+      white-space: nowrap;
     }
 
     .rescue-body {
       padding: 20px;
     }
 
+    .pet-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .pet-title {
-      font-size: 1.8rem;
+      font-size: 1.9rem;
       font-weight: 900;
       margin: 0;
       color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .pet-pill-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
     }
 
     .pet-subtitle {
-      font-size: 0.95rem;
-      color: var(--muted);
-      margin: 6px 0 14px;
-      line-height: 1.48;
+      font-size: 0.96rem;
+      color: #334155;
+      margin: 10px 0 14px;
+      line-height: 1.5;
       white-space: pre-line;
     }
 
     .extra-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     .meta-item {
       background: var(--sec-pet-bg);
       border: 1px solid var(--sec-pet-border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
+      border-radius: 15px;
+      padding: 12px 14px;
+      font-size: 0.93rem;
+      color: #1e293b;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
 
     .meta-label {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--sec-pet-accent);
+      letter-spacing: 0.05em;
+      color: var(--muted);
       display: block;
       margin-bottom: 3px;
     }
@@ -565,18 +601,19 @@
       background: var(--sec-care-bg);
       border: 1px solid var(--sec-care-border);
       border-left: 4px solid var(--loc);
-      border-radius: 14px;
-      padding: 13px 15px;
+      border-radius: 16px;
+      padding: 14px 16px;
       margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.06);
     }
 
     .alert-box-title {
       font-size: 0.74rem;
-      font-weight: 800;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--sec-care-accent);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .alert-box-text {
@@ -584,59 +621,70 @@
       font-weight: 500;
       color: #1e293b;
       margin: 0;
-      line-height: 1.45;
+      line-height: 1.48;
       white-space: pre-line;
     }
 
     .contact-section {
       background: var(--sec-contact-bg);
-      border: 1.5px solid var(--sec-contact-border);
-      border-radius: 16px;
-      padding: 15px;
+      border: 1px solid var(--sec-contact-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .contact-label {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--sec-contact-accent);
-      margin-bottom: 10px;
+      color: var(--muted);
+      margin-bottom: 12px;
       display: block;
     }
 
     .btn-wa {
-      background: var(--wa);
-      color: #fff;
-      margin-bottom: 8px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      margin-bottom: 10px;
+      box-shadow: var(--wa-shadow);
     }
-    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-wa:hover { background: linear-gradient(135deg, #15803d, #166534); }
 
     .btn-call {
-      background: var(--call);
-      color: #fff;
-      margin-bottom: 8px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      margin-bottom: 10px;
+      box-shadow: var(--call-shadow);
     }
-    .btn-call:hover { background: var(--call-hover); }
+    .btn-call:hover { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
 
     .btn-loc {
       background: #ffffff;
       color: #92400e;
       border: 1.5px solid #f59e0b;
+      box-shadow: var(--loc-shadow);
     }
-    .btn-loc:hover { background: #fffbeb; }
+    .btn-loc:hover {
+      background: #fffbeb;
+      border-color: #d97706;
+    }
 
     .backup-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
     }
 
     .backup-actions .btn {
-      padding: 10px 12px;
+      padding: 11px 12px;
       font-size: 0.88rem;
+      border-radius: 13px;
       margin: 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
 
     /* Página principal sin ?id= */
@@ -651,7 +699,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-soft);
     }
 
     .home-logo {
@@ -688,7 +736,7 @@
       grid-template-columns: 1.15fr 0.85fr;
       gap: 24px;
       align-items: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-card);
     }
 
     @media (max-width: 760px) {
@@ -766,7 +814,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-soft);
     }
 
     .step-num {
@@ -799,7 +847,7 @@
 
     .msg {
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 0.9rem;
       font-weight: 700;
       display: none;
@@ -927,48 +975,63 @@
         <button id="btnEditarDueno" type="button" class="btn btn-primary btn-mini">Editar datos</button>
       </div>
 
-      <div class="card rescue-card">
-        <div class="pet-photo-wrap">
-          <img id="rescateFoto" class="pet-photo-large hidden" alt="Foto de la mascota" />
-          <div id="rescateSinFoto" class="pet-photo-placeholder">
-            <span>Sin foto cargada</span>
+      <div class="rescue-card">
+        <div class="rescue-media">
+          <div class="pet-photo-wrap">
+            <img id="rescateFoto" class="pet-photo-large hidden" alt="Foto principal de la mascota" />
+            <div id="rescateSinFoto" class="pet-photo-placeholder">
+              <span>Sin foto cargada</span>
+            </div>
           </div>
+
+          <div id="rescateTiraFotos" class="thumb-strip hidden" aria-label="Otras fotos de la mascota"></div>
         </div>
 
         <div class="rescue-body">
-          <h2 id="rescateNombre" class="pet-title">—</h2>
-          <div id="rescateRaza" class="pet-subtitle hidden"></div>
+          <div class="pet-header-row">
+            <h2 id="rescateNombre" class="pet-title">—</h2>
+            <span class="pet-pill-badge">Tiene familia</span>
+          </div>
 
-          <div id="rescateGaleriaExtra" class="rescue-gallery hidden"></div>
+          <div id="rescateRaza" class="pet-subtitle hidden"></div>
 
           <div id="rescateExtraMeta" class="extra-meta hidden">
             <div id="cajaEdadTamano" class="meta-item hidden">
-              <span class="meta-label">EDAD O TAMAÑO APROXIMADO</span>
+              <span class="meta-label">Edad o tamaño aproximado</span>
               <span id="rescateEdadTamano"></span>
             </div>
             <div id="cajaSenias" class="meta-item hidden">
-              <span class="meta-label">SEÑAS O COLLAR</span>
+              <span class="meta-label">Señas o collar</span>
               <span id="rescateSenias"></span>
             </div>
           </div>
 
           <div id="rescateCajaNota" class="alert-box hidden">
-            <div class="alert-box-title">DATOS IMPORTANTES PARA SU CUIDADO</div>
+            <div class="alert-box-title">Datos importantes para su cuidado</div>
             <p id="rescateNota" class="alert-box-text"></p>
           </div>
 
           <div class="contact-section">
-            <span class="contact-label">CONTACTO DE SU FAMILIA</span>
+            <span class="contact-label">Contacto de su familia</span>
 
             <a id="btnWhatsapp" href="#" target="_blank" rel="noopener" class="btn btn-wa">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.521-.075-.15-.669-1.612-.913-2.206-.242-.579-.488-.501-.669-.51-.172-.01-.369-.01-.566-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.511-5.26c0-5.437 4.424-9.862 9.862-9.862a9.852 9.852 0 0 1 7.007 2.892 9.852 9.852 0 0 1 2.893 7.007c-.003 5.437-4.428 9.862-9.866 9.862m8.439-14.638a8.182 8.182 0 0 0-5.813-2.401c-4.522 0-8.205 3.683-8.206 8.206a8.177 8.177 0 0 0 1.247 4.314L4.118 19.6l4.326-1.135a8.182 8.182 0 0 0 3.935 1.004h.003c4.522 0 8.206-3.683 8.207-8.206a8.182 8.182 0 0 0-2.402-5.813"/>
+              </svg>
               Avisar por WhatsApp
             </a>
 
             <a id="btnLlamar" href="#" class="btn btn-call">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
               Llamar ahora
             </a>
 
             <button id="btnEnviarUbicacion" type="button" class="btn btn-loc">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5"/>
+              </svg>
               Enviar mi ubicación por WhatsApp
             </button>
 
@@ -1009,7 +1072,6 @@
       <h2 id="tituloForm" class="form-section-title">DATOS DE TU MASCOTA</h2>
 
       <form id="formMascota">
-        <!-- Sector 1: Fotos -->
         <div class="sector-box sector-photo">
           <div class="sector-header">FOTOS DE LA MASCOTA</div>
 
@@ -1032,7 +1094,6 @@
           </div>
         </div>
 
-        <!-- Sector 2: Identidad y aspecto -->
         <div class="sector-box sector-pet">
           <div class="sector-header">IDENTIDAD Y ASPECTO</div>
 
@@ -1062,7 +1123,6 @@
           </div>
         </div>
 
-        <!-- Sector 3: Contacto -->
         <div class="sector-box sector-contact">
           <div class="sector-header">TELÉFONOS DE CONTACTO</div>
 
@@ -1090,7 +1150,6 @@
           </div>
         </div>
 
-        <!-- Sector 4: Características y cuidados -->
         <div class="sector-box sector-care">
           <div class="sector-header">CUIDADOS Y CONDUCTA</div>
 
@@ -1309,12 +1368,82 @@
       } catch (_) {}
     }
 
+    function configurarGaleriaRescate(data, nombreMascota) {
+      const imgEl = document.getElementById("rescateFoto");
+      const sinFotoEl = document.getElementById("rescateSinFoto");
+      const tiraEl = document.getElementById("rescateTiraFotos");
+      tiraEl.innerHTML = "";
+
+      const fotoPrincipalValida = data.foto && data.foto.startsWith("data:image") ? data.foto : "";
+      const extrasValidas = Array.isArray(data.fotosExtra)
+        ? data.fotosExtra.filter((f) => f && f.startsWith("data:image")).slice(0, 4)
+        : [];
+
+      const todasLasFotos = [];
+      if (fotoPrincipalValida) todasLasFotos.push(fotoPrincipalValida);
+      extrasValidas.forEach((f) => {
+        if (!todasLasFotos.includes(f)) todasLasFotos.push(f);
+      });
+
+      if (!todasLasFotos.length) {
+        imgEl.classList.add("hidden");
+        sinFotoEl.classList.remove("hidden");
+        tiraEl.classList.add("hidden");
+        return;
+      }
+
+      sinFotoEl.classList.add("hidden");
+      imgEl.classList.remove("hidden");
+
+      function seleccionarFoto(indice) {
+        const elegida = todasLasFotos[indice] || todasLasFotos[0];
+        imgEl.src = elegida;
+        imgEl.alt = `Foto de ${nombreMascota} (${indice + 1} de ${todasLasFotos.length})`;
+
+        tiraEl.querySelectorAll(".thumb-btn").forEach((btn, idx) => {
+          btn.classList.toggle("active", idx === indice);
+        });
+      }
+
+      seleccionarFoto(0);
+
+      // Si hay más de 1 foto, mostramos las demás como miniaturas seleccionables al lado
+      if (todasLasFotos.length > 1) {
+        todasLasFotos.forEach((src, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `thumb-btn ${idx === 0 ? "active" : ""}`;
+          btn.title = idx === 0 ? "Foto principal" : `Ver foto ${idx + 1}`;
+          btn.setAttribute("aria-label", `Ver foto ${idx + 1} de ${nombreMascota}`);
+
+          const thumbImg = document.createElement("img");
+          thumbImg.src = src;
+          thumbImg.alt = `Miniatura ${idx + 1} de ${nombreMascota}`;
+
+          btn.appendChild(thumbImg);
+          btn.addEventListener("click", () => seleccionarFoto(idx));
+          tiraEl.appendChild(btn);
+        });
+
+        const hint = document.createElement("span");
+        hint.className = "thumb-hint";
+        hint.textContent = "Tocá para ampliar";
+        tiraEl.appendChild(hint);
+
+        tiraEl.classList.remove("hidden");
+      } else {
+        tiraEl.classList.add("hidden");
+      }
+    }
+
     function mostrarVistaRescate(data) {
       ocultarVistas();
       barraSuperior.classList.add("hidden");
 
       const nombreMascota = (data.nombreMascota || "Mascota").trim();
       document.getElementById("rescateNombre").textContent = nombreMascota;
+
+      configurarGaleriaRescate(data, nombreMascota);
 
       const razaEl = document.getElementById("rescateRaza");
       if (data.raza && data.raza.trim()) {
@@ -1323,32 +1452,6 @@
       } else {
         razaEl.textContent = "";
         razaEl.classList.add("hidden");
-      }
-
-      const imgEl = document.getElementById("rescateFoto");
-      const sinFotoEl = document.getElementById("rescateSinFoto");
-      if (data.foto && data.foto.startsWith("data:image")) {
-        imgEl.src = data.foto;
-        imgEl.classList.remove("hidden");
-        sinFotoEl.classList.add("hidden");
-      } else {
-        imgEl.classList.add("hidden");
-        sinFotoEl.classList.remove("hidden");
-      }
-
-      const galeriaEl = document.getElementById("rescateGaleriaExtra");
-      galeriaEl.innerHTML = "";
-      const extras = Array.isArray(data.fotosExtra) ? data.fotosExtra.filter((f) => f && f.startsWith("data:image")) : [];
-      if (extras.length) {
-        extras.slice(0, 4).forEach((src, i) => {
-          const im = document.createElement("img");
-          im.src = src;
-          im.alt = `Foto adicional ${i + 1} de ${nombreMascota}`;
-          galeriaEl.appendChild(im);
-        });
-        galeriaEl.classList.remove("hidden");
-      } else {
-        galeriaEl.classList.add("hidden");
       }
 
       const cajaEdadTamano = document.getElementById("cajaEdadTamano");
@@ -1403,12 +1506,22 @@
             const mapsUrl = `https://maps.google.com/?q=${latitude},${longitude}`;
             const msgLoc = `${mensajeBase} Esta es mi ubicación actual: ${mapsUrl}`;
             btnLoc.disabled = false;
-            btnLoc.textContent = "Enviar mi ubicación por WhatsApp";
+            btnLoc.innerHTML = `
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5"/>
+              </svg>
+              Enviar mi ubicación por WhatsApp
+            `;
             window.open(armarLinkWhatsapp(telLimpio, msgLoc), "_blank", "noopener");
           },
           () => {
             btnLoc.disabled = false;
-            btnLoc.textContent = "Enviar mi ubicación por WhatsApp";
+            btnLoc.innerHTML = `
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5"/>
+              </svg>
+              Enviar mi ubicación por WhatsApp
+            `;
             alert("No se pudo obtener la ubicación automática. Se abrirá WhatsApp para compartirla manualmente.");
             window.open(armarLinkWhatsapp(telLimpio, mensajeBase), "_blank", "noopener");
           },
