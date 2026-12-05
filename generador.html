@@ -168,7 +168,7 @@
 
     .grid-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 12px;
       align-items: end;
     }
@@ -687,9 +687,9 @@
       <div id="msgBajar" class="msg"></div>
     </div>
 
-    <!-- Sector 4: Exportar PDF -->
+    <!-- Sector 4: Exportar PDF con medidas a elección y aprovechamiento A4 -->
     <div class="panel panel-pdf">
-      <h2>4. Exportar PDF para corte (QR 15 mm netos + numeración abajo)</h2>
+      <h2>4. Exportar PDF A4 (medida QR y corte a elección · máxima cantidad ordenada)</h2>
       <div class="grid-controls">
         <div>
           <label for="pdfDesde">Desde QR #</label>
@@ -700,7 +700,15 @@
           <input id="pdfHasta" type="number" min="1" value="20" placeholder="Ej: 20" />
         </div>
         <div>
-          <button id="btnExportarPdf" class="btn-pdf" type="button" style="width:100%;">Generar PDF (15 mm)</button>
+          <label for="pdfQrMm">Medida QR (mm)</label>
+          <input id="pdfQrMm" type="number" min="8" max="60" step="0.5" value="15" />
+        </div>
+        <div>
+          <label for="pdfCorteMm">Cuadro de corte (mm)</label>
+          <input id="pdfCorteMm" type="number" min="10" max="70" step="0.5" value="20" />
+        </div>
+        <div>
+          <button id="btnExportarPdf" class="btn-pdf" type="button" style="width:100%;">Generar PDF A4</button>
         </div>
       </div>
       <div id="msgPdf" class="msg"></div>
@@ -1885,11 +1893,22 @@
 
       const desde = Number(document.getElementById("pdfDesde").value);
       const hasta = Number(document.getElementById("pdfHasta").value);
+      const qrSize = Number(document.getElementById("pdfQrMm").value);
+      const rawCutSize = Number(document.getElementById("pdfCorteMm").value);
 
       if (!desde || !hasta || desde < 1 || desde > hasta) {
         setMsg(msgPdf, "Ingresá un rango válido en 'Desde QR #' y 'Hasta QR #'.", "err");
         return;
       }
+
+      if (!qrSize || qrSize < 8 || qrSize > 60) {
+        setMsg(msgPdf, "Ingresá una medida de QR válida entre 8 mm y 60 mm.", "err");
+        return;
+      }
+
+      // Espacio mínimo para que la numeración abajo del QR no invada el código ni se pegue al borde
+      const labelSpace = 3.2;
+      const cutBoxSize = Math.max(rawCutSize || (qrSize + 4), qrSize + labelSpace + 1.5);
 
       const targets = itemsCache.filter((item) => {
         const n = Number(item.numeroInterno || 0);
@@ -1912,7 +1931,7 @@
       }
 
       btnExportarPdf.disabled = true;
-      setMsg(msgPdf, `Generando PDF con QR de 15 mm netos del #${desde} al #${hasta}...`);
+      setMsg(msgPdf, `Generando PDF A4 (QR ${qrSize} mm · corte ${cutBoxSize} mm) del #${desde} al #${hasta}...`);
 
       try {
         const { jsPDF } = window.jspdf;
@@ -1920,28 +1939,34 @@
 
         const pageWidth = 210;
         const pageHeight = 297;
-        const marginX = 15;
-        const marginTop = 20;
-        const marginBottom = 15;
+        const marginX = 10;
+        const marginTop = 16;
+        const marginBottom = 10;
 
-        // QR de 15 mm x 15 mm netos + numeración justo debajo
-        const qrSize = 15;
-        const cutBoxSize = 20;
-        const gapX = 3;
-        const gapY = 3;
+        // Separación limpia entre cuadros de corte para no amontonar y cortar prolijo
+        const gap = cutBoxSize <= 22 ? 2.0 : 3.0;
 
-        const cols = Math.floor((pageWidth - marginX * 2 + gapX) / (cutBoxSize + gapX));
-        const rowsPerPage = Math.floor((pageHeight - marginTop - marginBottom + gapY) / (cutBoxSize + gapY));
+        const usableW = pageWidth - marginX * 2;
+        const usableH = pageHeight - marginTop - marginBottom;
+
+        const cols = Math.max(1, Math.floor((usableW + gap) / (cutBoxSize + gap)));
+        const rowsPerPage = Math.max(1, Math.floor((usableH + gap) / (cutBoxSize + gap)));
         const itemsPerPage = cols * rowsPerPage;
+
+        // Repartir el espacio sobrante de forma pareja para aprovechar el ancho y alto de la hoja A4
+        const totalBoxesW = cols * cutBoxSize;
+        const totalBoxesH = rowsPerPage * cutBoxSize;
+        const stepX = cols > 1 ? (usableW - totalBoxesW) / (cols - 1) : 0;
+        const stepY = rowsPerPage > 1 ? (usableH - totalBoxesH) / (rowsPerPage - 1) : 0;
 
         const dibujarEncabezado = () => {
           docPdf.setFont("helvetica", "bold");
-          docPdf.setFontSize(10);
+          docPdf.setFontSize(9.5);
           docPdf.setTextColor(30, 30, 30);
           docPdf.text(
-            `Patitas Seguras Salta — QR 15 mm netos · #${desde} al #${hasta} · Imprimir al 100%`,
+            `Patitas Seguras Salta — QR ${qrSize} mm · Corte ${cutBoxSize} mm · #${desde} al #${hasta} · ${itemsPerPage}/hoja A4 · 100%`,
             marginX,
-            12
+            10.5
           );
         };
 
@@ -1957,37 +1982,41 @@
           const col = posInPage % cols;
           const row = Math.floor(posInPage / cols);
 
-          const boxX = marginX + col * (cutBoxSize + gapX);
-          const boxY = marginTop + row * (cutBoxSize + gapY);
+          const boxX = marginX + col * (cutBoxSize + stepX);
+          const boxY = marginTop + row * (cutBoxSize + stepY);
 
           // Línea guía gris finita de corte
-          docPdf.setDrawColor(190, 190, 190);
+          docPdf.setDrawColor(185, 185, 185);
           docPdf.setLineWidth(0.15);
           docPdf.rect(boxX, boxY, cutBoxSize, cutBoxSize);
 
-          // QR de 15 mm x 15 mm netos
+          // QR centrado horizontalmente y acomodado arriba dejando lugar abajo para el número
+          const topPad = Math.max(0.8, (cutBoxSize - qrSize - labelSpace) / 2);
           const qrX = boxX + (cutBoxSize - qrSize) / 2;
-          const qrY = boxY + 1.0;
+          const qrY = boxY + topPad;
 
           const qrDataUrl = obtenerDataUrlLimpioQr(`qr-${item.id}`);
           if (qrDataUrl) {
             docPdf.addImage(qrDataUrl, "PNG", qrX, qrY, qrSize, qrSize);
           }
 
-          // Numeración justo debajo del QR de 15 mm
+          // Numeración justo debajo del QR
           const numStr = padNum(item.numeroInterno);
           docPdf.setFont("helvetica", "normal");
           docPdf.setFontSize(5.5);
           docPdf.setTextColor(90, 90, 90);
-          docPdf.text(`#${numStr}`, boxX + cutBoxSize / 2, qrY + qrSize + 2.4, { align: "center" });
+          docPdf.text(`#${numStr}`, boxX + cutBoxSize / 2, qrY + qrSize + 2.2, { align: "center" });
         });
 
-        const nombreArchivo = `qr-15mm-${padNum(desde)}-al-${padNum(hasta)}.pdf`;
+        const nombreArchivo = `qr-${qrSize}mm-corte-${cutBoxSize}mm-${padNum(desde)}-al-${padNum(hasta)}.pdf`;
         docPdf.save(nombreArchivo);
-        registrarCambio("Exportación PDF", `PDF ${nombreArchivo} con ${targets.length} QR de 15 mm netos.`);
+        registrarCambio(
+          "Exportación PDF",
+          `PDF ${nombreArchivo} (${targets.length} QR · ${itemsPerPage} por hoja A4).`
+        );
         setMsg(
           msgPdf,
-          `Listo: se descargó ${nombreArchivo} (${targets.length} QR de 15 mm netos con numeración abajo).`,
+          `Listo: se descargó ${nombreArchivo} (${targets.length} QR · entran ${itemsPerPage} por hoja A4 en grilla ${cols}×${rowsPerPage}).`,
           "ok"
         );
       } catch (e) {
