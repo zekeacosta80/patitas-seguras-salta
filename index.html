@@ -17,12 +17,9 @@
       --navy: #162b4d;
       --wa: #16a34a;
       --wa-hover: #15803d;
-      --wa-shadow: 0 10px 22px -6px rgba(22, 163, 74, 0.38);
       --call: #2563eb;
       --call-hover: #1d4ed8;
-      --call-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.34);
       --loc: #d97706;
-      --loc-shadow: 0 8px 18px -6px rgba(217, 119, 6, 0.24);
       --border: #e2e8f0;
       --radius: 22px;
       --shadow-card: 0 18px 40px -12px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
@@ -34,11 +31,9 @@
 
       --sec-pet-bg: #f8fafc;
       --sec-pet-border: #e2e8f0;
-      --sec-pet-accent: #1e3a8a;
 
       --sec-contact-bg: #f8fafc;
       --sec-contact-border: #e2e8f0;
-      --sec-contact-accent: #0f172a;
 
       --sec-care-bg: #fffbeb;
       --sec-care-border: #fde68a;
@@ -318,11 +313,11 @@
       cursor: default;
     }
 
-    /* Botones modernos */
+    /* Botones modernos y sólidos */
     .btn {
       width: 100%;
       border: 0;
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 14px 18px;
       font-size: 1rem;
       font-weight: 700;
@@ -332,16 +327,16 @@
       justify-content: center;
       gap: 10px;
       text-decoration: none;
-      letter-spacing: -0.005em;
-      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease, opacity 0.15s ease;
+      line-height: 1.2;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .btn:active:not(:disabled) {
-      transform: translateY(0) scale(0.985);
+      transform: scale(0.99);
     }
 
     .btn:disabled {
@@ -350,30 +345,33 @@
     }
 
     .btn-icon {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      min-height: 20px;
       flex-shrink: 0;
-      fill: currentColor;
+      display: block;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), #fb923c);
+      background-color: var(--primary);
       color: #ffffff;
-      box-shadow: 0 10px 20px -6px rgba(249, 115, 22, 0.42);
+      box-shadow: 0 8px 18px -6px rgba(249, 115, 22, 0.38);
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+      background-color: var(--primary-hover);
+      color: #ffffff;
     }
 
     .btn-navy {
-      background: linear-gradient(135deg, var(--navy), #26487e);
+      background-color: var(--navy);
       color: #ffffff;
       box-shadow: var(--shadow-soft);
     }
 
     .btn-secondary {
-      background: #e2e8f0;
+      background-color: #e2e8f0;
       color: var(--text);
     }
 
@@ -420,9 +418,7 @@
       letter-spacing: 0.02em;
     }
 
-    /* =========================================
-       VISTA MODERNA QUIEN ENCUENTRA LA MASCOTA
-       ========================================= */
+    /* Vista moderna quien encuentra la mascota */
     .rescue-card {
       padding: 0;
       overflow: hidden;
@@ -452,7 +448,6 @@
       max-height: 430px;
       object-fit: cover;
       display: block;
-      transition: opacity 0.2s ease, transform 0.25s ease;
     }
 
     @media (max-width: 420px) {
@@ -475,7 +470,6 @@
       font-weight: 600;
     }
 
-    /* Tira de fotos secundarias más chicas al lado / debajo */
     .thumb-strip {
       display: flex;
       align-items: center;
@@ -483,7 +477,6 @@
       margin-top: 10px;
       padding: 2px;
       overflow-x: auto;
-      scrollbar-width: thin;
     }
 
     .thumb-btn {
@@ -498,7 +491,7 @@
       background: #e2e8f0;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
       opacity: 0.78;
     }
 
@@ -584,7 +577,6 @@
       padding: 12px 14px;
       font-size: 0.93rem;
       color: #1e293b;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
 
     .meta-label {
@@ -604,7 +596,6 @@
       border-radius: 16px;
       padding: 14px 16px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.06);
     }
 
     .alert-box-title {
@@ -630,7 +621,6 @@
       border: 1px solid var(--sec-contact-border);
       border-radius: 20px;
       padding: 16px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .contact-label {
@@ -644,29 +634,38 @@
     }
 
     .btn-wa {
-      background: linear-gradient(135deg, #16a34a, #15803d);
+      background-color: #16a34a;
       color: #ffffff;
       margin-bottom: 10px;
-      box-shadow: var(--wa-shadow);
+      box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.35);
     }
-    .btn-wa:hover { background: linear-gradient(135deg, #15803d, #166534); }
+
+    .btn-wa:hover {
+      background-color: #15803d;
+      color: #ffffff;
+    }
 
     .btn-call {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background-color: #2563eb;
       color: #ffffff;
       margin-bottom: 10px;
-      box-shadow: var(--call-shadow);
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.32);
     }
-    .btn-call:hover { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
+
+    .btn-call:hover {
+      background-color: #1d4ed8;
+      color: #ffffff;
+    }
 
     .btn-loc {
-      background: #ffffff;
+      background-color: #ffffff;
       color: #92400e;
       border: 1.5px solid #f59e0b;
-      box-shadow: var(--loc-shadow);
+      box-shadow: 0 6px 14px -6px rgba(217, 119, 6, 0.2);
     }
+
     .btn-loc:hover {
-      background: #fffbeb;
+      background-color: #fffbeb;
       border-color: #d97706;
     }
 
@@ -1015,22 +1014,22 @@
             <span class="contact-label">Contacto de su familia</span>
 
             <a id="btnWhatsapp" href="#" target="_blank" rel="noopener" class="btn btn-wa">
-              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.521-.075-.15-.669-1.612-.913-2.206-.242-.579-.488-.501-.669-.51-.172-.01-.369-.01-.566-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.511-5.26c0-5.437 4.424-9.862 9.862-9.862a9.852 9.852 0 0 1 7.007 2.892 9.852 9.852 0 0 1 2.893 7.007c-.003 5.437-4.428 9.862-9.866 9.862m8.439-14.638a8.182 8.182 0 0 0-5.813-2.401c-4.522 0-8.205 3.683-8.206 8.206a8.177 8.177 0 0 0 1.247 4.314L4.118 19.6l4.326-1.135a8.182 8.182 0 0 0 3.935 1.004h.003c4.522 0 8.206-3.683 8.207-8.206a8.182 8.182 0 0 0-2.402-5.813"/>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.75 14.08c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
               </svg>
               Avisar por WhatsApp
             </a>
 
             <a id="btnLlamar" href="#" class="btn btn-call">
-              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
               </svg>
               Llamar ahora
             </a>
 
             <button id="btnEnviarUbicacion" type="button" class="btn btn-loc">
-              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5"/>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="#92400e" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
               </svg>
               Enviar mi ubicación por WhatsApp
             </button>
@@ -1407,7 +1406,6 @@
 
       seleccionarFoto(0);
 
-      // Si hay más de 1 foto, mostramos las demás como miniaturas seleccionables al lado
       if (todasLasFotos.length > 1) {
         todasLasFotos.forEach((src, idx) => {
           const btn = document.createElement("button");
@@ -1493,6 +1491,12 @@
       document.getElementById("btnLlamar").href = telLimpio ? `tel:${telLimpio}` : "#";
 
       const btnLoc = document.getElementById("btnEnviarUbicacion");
+      const locHtml = `
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="#92400e" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        Enviar mi ubicación por WhatsApp
+      `;
       btnLoc.onclick = () => {
         if (!navigator.geolocation) {
           window.open(armarLinkWhatsapp(telLimpio, `${mensajeBase} Estoy en: `), "_blank", "noopener");
@@ -1506,22 +1510,12 @@
             const mapsUrl = `https://maps.google.com/?q=${latitude},${longitude}`;
             const msgLoc = `${mensajeBase} Esta es mi ubicación actual: ${mapsUrl}`;
             btnLoc.disabled = false;
-            btnLoc.innerHTML = `
-              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5"/>
-              </svg>
-              Enviar mi ubicación por WhatsApp
-            `;
+            btnLoc.innerHTML = locHtml;
             window.open(armarLinkWhatsapp(telLimpio, msgLoc), "_blank", "noopener");
           },
           () => {
             btnLoc.disabled = false;
-            btnLoc.innerHTML = `
-              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5"/>
-              </svg>
-              Enviar mi ubicación por WhatsApp
-            `;
+            btnLoc.innerHTML = locHtml;
             alert("No se pudo obtener la ubicación automática. Se abrirá WhatsApp para compartirla manualmente.");
             window.open(armarLinkWhatsapp(telLimpio, mensajeBase), "_blank", "noopener");
           },
